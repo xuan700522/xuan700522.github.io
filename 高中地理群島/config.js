@@ -5,7 +5,7 @@ const SCORE_URL = 'https://script.google.com/macros/s/AKfycbyU_NCFVaqp5cAjvxMXCF
 
 /* 入口首頁的標題與說明 */
 const SITE_TITLE = '高中地理群島';
-const SITE_INTRO = '選一座島出發，填班級、座號、姓名就能玩。三座島共用同一組資料，填一次就好。';
+const SITE_INTRO = '選一座島出發，填班級、座號、姓名就能玩。每座島共用同一組資料，填一次就好。';
 
 /* 入口首頁下方的連結。要新增一個，就複製一整行再改文字和網址 */
 const LINKS = [
