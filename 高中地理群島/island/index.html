@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高中地理島</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#1f9aa8,#0c4453);--sea2:light-dark(#4fc0c4,#156071);--foam:light-dark(#a9e6df,#2b8290);--panel:light-dark(#fffdf6,#12303a);--ink:light-dark(#14333c,#eef7f3);--soft:light-dark(#4b666c,#a9c6c6);--line:light-dark(#d5dfd8,#2c5059);--tint:light-dark(#eaf4ee,#1b414b);--coral:light-dark(#c93f2b,#ff8a70);--btn:#c93f2b;--ok:light-dark(#1c7a4a,#7fdba6);--okbg:light-dark(#dcf3e3,#174534);--nobg:light-dark(#fde4dc,#502a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,button,.t{font-family:Huninn,"Noto Sans TC","PingFang TC",sans-serif;font-weight:400}
+h1,h2,h3,p{margin:0}
+button{font-size:16px;min-height:44px;border:0;border-radius:14px;padding:8px 16px;cursor:pointer;color:var(--ink);background:var(--tint)}
+button.go{background:var(--btn);color:#fff;font-size:18px;box-shadow:0 4px 0 #8c2618}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8c2618}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>window.GAME="island"</script><script src="../config.js"></script><script src="../remote.js"></script>
+</head><body>
+
+<style>
+#home{height:100%;min-height:560px;display:grid;grid-template:auto minmax(260px,1fr) auto/minmax(0,1fr);position:relative;overflow:clip}
+header{color:#fff;padding:12px 16px 10px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}@media(max-width:899px){#frame #hint,#frame #toast{margin-bottom:22px}header{order:-1}#home header h1{flex:1 0 100%}header button{flex:1;padding-inline:4px;font-size:15px}}
+header h1{font-size:clamp(27px,7.4vw,52px);line-height:1.1;flex:1 1 auto}
+header button{background:#0b4a57;color:#fff}
+#frame{position:relative;overflow:clip;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:var(--sea)}
+#map{position:absolute;left:0;top:0;display:block;overflow:visible;will-change:transform}
+#sky{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#sky i{position:absolute;width:190px;height:54px;border-radius:60px;background:#fff;opacity:.16;transition:opacity .3s}#sky i::before{content:"";position:absolute;left:44px;top:-30px;width:92px;height:70px;border-radius:50%;background:#fff}
+.dec{pointer-events:none}.lbg{transform:scale(var(--ls,1));transform-origin:0 8px}
+.wake{fill:none;stroke:#fff;stroke-width:1.500;animation:wk 1.400s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes wk{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(2.200)}}
+.foot{fill:#5a3a1c;animation:ft 1.400s linear forwards}@keyframes ft{from{opacity:.4}to{opacity:0}}
+.hop{animation:hp .55s ease-out}@keyframes hp{30%{transform:scale(1.050,.88)}60%{transform:translateY(-9px) scale(.97,1.060)}}
+#boat{display:none}.sea #boat{display:inline}.sea .lg{display:none}.sea #body{transform:translateY(5px)}
+#me .lg,#me .arm{transform-box:fill-box;transform-origin:50% 0}
+.walk:not(.sea) .lg.a{animation:lg .36s linear infinite}.walk:not(.sea) .lg.b{animation:lg .36s linear -.18s infinite}.walk .arm{animation:lg .36s linear -.18s infinite}.walk:not(.sea) #body{animation:bd .18s ease-in-out infinite alternate}.sea #boat,.sea #body{animation:rk 1.600s ease-in-out infinite alternate}
+@keyframes lg{0%,100%{transform:rotate(32deg)}50%{transform:rotate(-32deg)}}@keyframes bd{to{transform:translateY(-2.500px)}}@keyframes rk{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(6px) rotate(3deg)}}
+#hint,#toast{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;border-radius:16px;padding:9px 16px;font-size:15px;line-height:1.5}
+#hint{bottom:14px;background:#14333ce6;color:#fff;width:max-content;max-width:calc(100% - 32px);text-align:center}#toast{bottom:14px;background:#fffdf6;color:#14333c;width:min(420px,calc(100% - 28px));box-shadow:0 4px 0 #0003;z-index:2}
+#mini{position:absolute;right:12px;top:4px;padding:5px 5px 3px;width:66px;background:#0b4a57e6;color:#fff;font-size:14px;line-height:1.3;border-radius:14px}#mini svg{display:block;width:100%;height:68px}
+.spot{cursor:pointer;outline:none}
+.spot .lb{fill:#fffdf6}.spot text{fill:#14333c;font:16px Huninn,"Noto Sans TC",sans-serif;text-anchor:middle}
+.spot .st{fill:#cfd6cd}.spot .st.on{fill:#f0a81c}
+.spot.sel .lb{fill:#ffd45c}.spot:focus-visible .lb{stroke:#14333c;stroke-width:2.5}
+.spot .art{transition:transform .25s;transform-box:fill-box;transform-origin:50% 100%}
+.spot:hover .art,.spot.sel .art{transform:scale(1.08)}
+#me{pointer-events:none}
+.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+#beam{opacity:0}.lit #beam{opacity:.75}
+#info{background:var(--panel);border-radius:22px;padding:16px 18px 18px;margin:-22px 0 0;border-radius:22px 22px 0 0;z-index:1;display:grid;gap:6px}
+#info h2{font-size:24px;line-height:1.2}#info p{font-size:15px;color:var(--soft)}
+#iR{color:var(--coral)!important}#iR:empty{display:none}#info .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#info .go{flex:1 1 160px}
+#total{font-size:15px;color:var(--soft)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#f0a81c;width:0;transition:width .4s}
+@media(min-width:900px){#home{grid-template:1fr auto 1fr/minmax(0,1fr) minmax(360px,32vw);column-gap:0}#frame{grid-row:1/4}header{align-self:end;padding:24px 28px 18px;gap:12px}header h1{flex:1 0 100%}#info{border-radius:22px;margin:0 28px;padding:24px;align-self:start}}
+@media(max-height:640px) and (max-width:899px){#iD{display:none}}
+</style>
+<main id="home">
+<div id="frame"><svg id="map" viewBox="0 0 440 614" role="group" aria-label="高中地理島地圖">
+<defs>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5d66b"/><stop offset="1" stop-color="#62b06a"/></linearGradient>
+<linearGradient id="vo" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a86a56"/><stop offset="1" stop-color="#6d3f3d"/></linearGradient>
+<linearGradient id="bm" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fff3b0"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>
+<path id="isl" transform="translate(0 -4) scale(1.1 1.17)" d="M200 60C262 40 338 58 352 112C388 156 380 220 362 256C388 318 362 388 304 406C262 442 190 448 150 424C88 428 34 392 42 328C12 282 22 222 48 190C42 122 116 72 200 60Z"/>
+<path id="land" vector-effect="non-scaling-stroke"/><path id="s5" d="M0-6 1.8-2 6-1.6 2.8 1.3 3.7 5.5 0 3.3-3.7 5.5-2.8 1.3-6-1.6-1.8-2Z"/>
+</defs>
+<g fill="var(--sea2)"><use href="#isl" transform="translate(-14 -10) scale(1.065)"/><ellipse cx="372" cy="572" rx="62" ry="28"/><ellipse cx="62" cy="90" rx="52" ry="32"/></g>
+<use href="#isl" transform="translate(-6 8) scale(1.03)" fill="var(--foam)"/>
+<use href="#isl" y="17" fill="#a5734a"/><use href="#isl" y="8" fill="#c99459"/><use href="#isl" fill="#f6dd9c"/>
+<use href="#isl" transform="translate(12 13) scale(.94)" fill="url(#gr)"/>
+<path d="M196 180C222 250 150 280 160 340 165 400 175 450 222 505" fill="none" stroke="#3fb0c4" stroke-width="9" stroke-linecap="round"/>
+<g fill="none" stroke="#f6dd9c" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"><path d="M196 185 224 282 96 250 90 360 112 455 222 505 330 474 350 350 232 392 224 282 340 236 344 130"/></g>
+<g stroke="var(--foam)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M14 520q8-7 16 0t16 0M60 565q8-7 16 0t16 0M400 60q7-6 14 0t14 0M128 30q7-6 14 0t14 0"/></g>
+<g fill="#8a5a2b" stroke="#5f3b1a" stroke-width="1"><path d="M150 262 180 270 177 280 147 272ZM196 488 222 500 217 510 191 498Z"/></g><path d="M155 264l-3 9M163 266l-3 9M171 268l-3 9M203 492l-4 9M212 496l-4 9" stroke="#d9b27a" stroke-width="2"/>
+<g id="fx"></g><g id="spots"></g>
+<g id="me" aria-hidden="true"><ellipse cy="1" rx="10" ry="3.500" fill="#0004"/><g id="boat"><path d="M-20-5H20L14 5H-14Z" fill="#a5632f"/><path d="M-20-5H20L18-1H-18Z" fill="#d99a55"/></g><g id="face"><g id="body"><g class="lg a"><path d="M-5-9h4.500V0H-5Z" fill="#3a4a63"/><path d="M-5-2h6v3h-6Z" fill="#5a3a1c"/></g><g class="lg b"><path d="M.5-9H5V0H.5Z" fill="#2c3950"/><path d="M.5-2h6v3h-6Z" fill="#4a2f16"/></g><path d="M-12-20h5v10h-5Z" fill="#f0a81c"/><path d="M-8-22q8-5 16 0l-1 15H-7Z" fill="#c93f2b"/><path d="M4-23q5 2 4 8l-1 8H3Z" fill="#96291b"/><g class="arm"><path d="M-2-20h4.500v10H-2Z" fill="#e0573f"/><circle cx=".2" cy="-9" r="2.400" fill="#ffd9b3"/></g><circle cx="1" cy="-29" r="8" fill="#ffd9b3"/><path d="M-12-32q14-5 28 0-14 4-28 0Z" fill="#8a5a2b"/><path d="M-7-33q1-9 8-9t8 9Z" fill="#b57a3c"/><circle cx="2" cy="-28" r="1.200" fill="#222"/><circle cx="6.500" cy="-28" r="1.200" fill="#222"/></g></g></g>
+</svg><div id="sky" aria-hidden="true"><i style="left:240px;top:330px"></i><i style="left:900px;top:620px"></i><i style="left:520px;top:1040px"></i><i style="left:1180px;top:1320px"></i><i style="left:200px;top:1560px"></i></div>
+<p id="hint">點地面或按住拖曳，帶探險家走動</p><p id="toast" role="status" hidden></p>
+<button id="mini" aria-pressed="false" aria-label="切換全島與跟隨視角"><svg viewBox="0 0 440 614" aria-hidden="true"><use href="#isl" fill="#8ccb68"/><ellipse cx="62" cy="98" rx="38" ry="22" fill="#8ccb68"/><g id="md"></g><g id="mm"><circle r="26" fill="#c93f2b" stroke="#fff" stroke-width="9"/></g></svg><span id="mt">全島</span></button></div>
+<header><h1><a href="../" aria-label="回入口首頁" title="回入口首頁" style="color:inherit;display:inline-grid;vertical-align:-.08em;margin-right:.3em"><svg viewBox="0 0 24 24" width=".85em" height=".85em" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3Z"/></svg></a>高中地理島</h1><button id="bCamp">訓練營</button><button id="bIntel">考情站</button><button id="bNote">錯題本</button><button id="bPass">護照</button></header>
+<section id="info" aria-live="polite"><h2 id="iN"></h2><p id="iD"></p><p id="iR"></p><div class="row"><button class="go" id="iGo">進入關卡</button><span id="total"></span></div><div class="bar"><i id="tb"></i></div></section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:var(--panel);overflow:auto;z-index:5;overscroll-behavior:contain}
+.in{max-width:760px;margin:auto;padding:12px 16px 40px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.hd{display:flex;gap:12px;align-items:center;position:sticky;top:0;background:var(--panel);padding-block:8px;z-index:2}
+.hd h2{font-size:21px;flex:1;line-height:1.2}.hd b{font-size:15px;white-space:nowrap;font-weight:500}
+#stage{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#stage svg{width:100%;max-width:560px;max-height:52vh;margin:auto;display:block;touch-action:manipulation}
+.q{font-size:19px;line-height:1.5;font-weight:700}.sub{color:var(--soft);font-size:15px}
+.ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ops.s{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.ops button{text-align:left;border:2px solid var(--line);background:var(--panel);line-height:1.45;padding:10px 14px;font-family:inherit}
+.ops.s button{text-align:center;padding:10px 6px;font-size:17px}
+.ops button.go{background:var(--btn);border-color:var(--btn);color:#fff;text-align:center;font-size:18px}
+.ops button.pk{border-color:#f0a81c;background:var(--tint)}
+.ops button.ok{border-color:var(--ok);background:var(--okbg)}.ops button.no{border-color:var(--coral);background:var(--nobg)}
+.fb{border-radius:18px;padding:16px;background:var(--okbg);display:grid;gap:8px;justify-items:start}.fb.no{background:var(--nobg)}
+.fb .t{font-size:21px;line-height:1.2}
+.card{background:#1f7f8c;color:#fff;border-radius:22px;padding:26px 16px;text-align:center;font-size:34px;line-height:1.2}
+.card small{display:block;font:15px/1.5 "Noto Sans TC",sans-serif;margin-top:6px}
+.tm{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.tm i{display:block;height:100%;background:var(--coral);width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--soft)}
+input[type=range]{width:100%;height:44px;accent-color:#c93f2b}
+input[type=text]{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:6px 12px;width:100%}
+.end{text-align:center;justify-items:center;display:grid;gap:12px;padding-top:16px}.end h3{font-size:34px;line-height:1.1}
+.stars svg{width:52px!important;display:inline-block!important}
+.note{border-bottom:1px solid var(--line);padding:12px 0}.note b{display:block}.note .a{color:var(--ok)}
+table a{color:inherit}.ref{font-size:14px;color:var(--coral);font-weight:500}
+.case{background:#0f6472;color:#fff;border-radius:18px;padding:16px}.case b{display:block;font-size:22px;line-height:1.3;font-weight:400}
+.tg{display:flex;flex-wrap:wrap;gap:8px}.tg button{border:2px solid var(--line);background:var(--panel);padding:6px 12px;font-size:15px}.tg button[aria-pressed=true]{background:#0f6472;color:#fff;border-color:#0f6472}
+.act{display:grid;gap:4px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:18px;font-size:20px}.act span{font:15px/1.5 "Noto Sans TC",sans-serif;color:var(--soft)}
+#kB h3{font-size:22px;margin:22px 0 8px}#kB p{margin-bottom:8px}#kB li{margin-bottom:6px}#kB a{color:var(--coral)}
+.hb{display:grid;grid-template-columns:7.500em minmax(0,1fr) 3.500em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.hb .bar{height:14px}
+.st2{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.st2 div{background:#ffffff1f;border-radius:14px;padding:6px 4px;text-align:center;font-size:14px}.st2 svg.im{height:64px;width:100%}.st2 .off{filter:grayscale(1);opacity:.4}
+textarea{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;width:100%;min-height:110px}
+.big{font:44px/1 Huninn,sans-serif;color:var(--coral)}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.ps{border:2px solid var(--line);border-radius:16px;padding:14px 16px}.ps b{font:20px/1.3 Huninn,sans-serif;display:block;margin-bottom:4px}
+figure{margin:0;overflow-x:auto}figcaption{font-size:14px;color:var(--soft);margin-bottom:4px}.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g4 svg{max-height:none!important}.g4 div{border:1px solid var(--line);border-radius:12px;padding:6px}.g4 b{font-size:15px}.g4 svg .tx{font-size:20px}
+.dt th,.dt td{font-size:14px;padding:7px 5px;text-align:center;line-height:1.35}.dt th:first-child,.dt td:first-child{text-align:left}
+.fl{display:grid;gap:6px}.fl div{display:flex;justify-content:space-between;gap:10px;border-radius:10px;padding:8px 14px;background:#0f6472;color:#fff}.fl i{justify-self:center;width:0;border:8px solid transparent;border-top-color:var(--soft);border-bottom:0}
+details{margin-bottom:8px}summary{cursor:pointer;color:var(--coral);min-height:32px}
+svg .tx{fill:var(--ink);font:13px "Noto Sans TC",sans-serif}
+#pass{background:#0f6472;color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
+#pass h3{font-size:30px;line-height:1.1}#pass ul{list-style:none;margin:0;padding:0}#pass li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #ffffff40}
+</style>
+<style>
+#who{position:fixed;inset:0;z-index:9;background:#0b2f3ad9;display:grid;place-items:center;overflow:auto;padding:16px}
+#who form{background:var(--panel);border-radius:24px;padding:24px;width:min(420px,100%);display:grid;gap:12px}#who h2{font-size:30px;line-height:1.15}#who label{display:grid;gap:4px;font-size:15px}#who .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#who p{font-size:15px;color:var(--soft)}#wE{color:var(--coral)!important}#wE:empty{display:none}
+#net{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:8;background:#14333c;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+</style>
+<div id="who" role="dialog" aria-modal="true" aria-labelledby="wT"><form id="wF"><h2 id="wT">登上高中地理島</h2><p>填寫後，成績會交給老師，進度也會保留。</p><div class="two"><label>班級<input type="text" id="wC" maxlength="12" autocomplete="off"></label><label>座號<input type="text" id="wN" maxlength="4" inputmode="numeric" autocomplete="off"></label></div><label>姓名<input type="text" id="wM" maxlength="20" autocomplete="off"></label><p id="wE" role="alert"></p><button class="go" id="wG">出發</button><button type="button" id="wS">先試玩，不記錄</button></form></div>
+<p id="net" role="status" hidden></p>
+<div class="ov" id="play" role="dialog" aria-modal="true" aria-labelledby="pT" hidden><div class="in"><div class="hd"><button id="pX">回島上</button><h2 id="pT"></h2><b id="pS"></b></div><div class="bar"><i id="pB"></i></div><div id="stage"></div></div></div>
+<div class="ov" id="book" role="dialog" aria-modal="true" aria-labelledby="kT" hidden><div class="in"><div class="hd"><button id="kX">回島上</button><h2 id="kT"></h2></div><div id="kB"></div></div></div>
+
+<script src="world.js"></script><script src="bank.js"></script><script src="exam.js"></script>
+<script>{
+const $=s=>document.querySelector(s), sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let KEY='geo-island-guest',WHO=null;const fresh=()=>({stars:{},wrong:{},name:'',q:{},u:{},day:{},snd:0,find:[],t:0});
+let S=fresh();
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const hash=t=>{let x=5381;for(const c of t)x=(x*33^c.charCodeAt())>>>0;return x.toString(36)};
+CASES.forEach(c=>c.q.forEach(q=>BANK.push(Object.assign(q,{u:'news',fig:`<div class="case"><b class="t">${c.t}</b>${c.s}</div>`,cs:1}))));
+EXAM.forEach((e,i)=>e.q.forEach((q,j)=>BANK.push(Object.assign(q,{u:e.u,x:i,cs:1,keep:q.a?1:0,no:`第 ${j+1} 小題，共 ${e.q.length} 小題`,fig:()=>`<div class="ps"><b>${e.t}</b><p>${e.s}</p></div>${e.f?e.f(F):''}`}))));
+BANK.forEach(b=>{b.id=hash((b.x!=null?EXAM[b.x].t:'')+b.q);b.a=b.a||b.o[0]});
+$('#land').setAttribute('d',LAND);
+/* 音效：預設關閉，可在護照開啟 */
+let AC;const beep=(...f)=>{if(!S.snd)return;try{AC=AC||new AudioContext;f.forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.frequency.value=h;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.23)})}catch(e){}};
+/* ---------- 島上地點 ---------- */
+const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-2 0h4v-9h-4Z" fill="#7a4b2a"/><circle cy="-17" r="11" fill="#2f8a50"/><path d="M4-27a11 11 0 0 1-6 20 14 14 0 0 0 6-20Z" fill="#1f6b41"/></g>`;
+const house=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-9-12H9V0H-9Z" fill="#fff4dc"/><path d="M3-12h6V0H3Z" fill="#dcc9a4"/><path d="M-12-11 0-23 12-11Z" fill="${c}"/><path d="M-5-8h5v8h-5Z" fill="#7a4b2a"/></g>`;
+const P=[
+{id:'sky',n:'熱氣球基地',x:62,y:98,ch:'世界區域地理',d:'乘熱氣球飛越世界。線索一條一條出現，越早猜中區域分數越高。',
+ a:`<ellipse cy="0" rx="38" ry="13" fill="#f6dd9c"/><ellipse cy="-3" rx="30" ry="9" fill="#8ccb68"/><g class="bob"><path d="M-7-14h14v9H-7Z" fill="#8a5a2b"/><path d="M-6-14-16-32M6-14 16-32" stroke="#5a3a1c"/><path d="M0-76c30 0 30 32 8 48H-8C-30-44-30-76 0-76Z" fill="#e8553d"/><path d="M0-76c13 8 13 34 4 48h-8c-9-14-9-40 4-48Z" fill="#ffd45c"/><path d="M0-76c30 0 30 32 8 48H4C20-44 20-66 0-76Z" fill="#a8301f"/></g>`},
+{id:'land',n:'地形火山',x:192,y:184,ch:'地形系統',d:'岩漿倒數中！限時判斷地形是哪一種營力、由侵蝕還是堆積作用造成。',
+ a:`<path d="M-56 0Q-24-14-14-66 0-72 14-66 24-14 56 0 0 10-56 0Z" fill="url(#vo)"/><path d="M4-68 14-66Q24-14 56 0 30 5 12 4 18-30 4-68Z" fill="#573233"/><ellipse cy="-67" rx="14" ry="4.5" fill="#ff9b3d"/><path d="M-6-66q-4 20 2 30t-2 22q8-6 7-20t2-32Z" fill="#ff6a3d"/><g class="bob" fill="#fff" opacity=".85"><circle cx="2" cy="-82" r="8"/><circle cx="13" cy="-89" r="10"/><circle cx="26" cy="-87" r="7"/></g>`},
+{id:'tower',n:'地理燈塔',x:346,y:130,ch:'綜合挑戰',d:'十題大考題型題組，跨單元讀圖推論，每答對一題燈就更亮。至少在五個地點拿到星星才能登塔。',
+ a:`<path id="beam" d="M-2-62-120-92V-40Z" fill="url(#bm)"/><path d="M-26 2q26-14 52 0-26 9-52 0Z" fill="#9b8f86"/><path d="M-13 0-8-52H8L13 0Z" fill="#fff"/><path d="M-11.500-16-10-32H10l1.500 16ZM-8.700-45-8-52H8l.7 7Z" fill="#c93f2b"/><path d="M3-52h5L13 0H5Z" fill="#0002"/><path d="M-11-55h22v4h-22Z" fill="#3a4a63"/><path d="M-7-68H7v13H-7Z" fill="#ffe27a"/><path d="M-10-67 0-78 10-67Z" fill="#96291b"/>`},
+{id:'map',n:'等高線台地',x:338,y:236,ch:'地圖與座標',d:'看等高線找鞍部、山脊與山谷，再破解比例尺、座標和坡度密碼。',
+ a:`<g stroke="#8a6b3a" stroke-width="1.300"><path d="M-44 0q2-20 40-20t46 18q-12 14-44 13T-44 0Z" fill="#c5d77a"/><path d="M-32-7q4-20 32-19t32 16q-10 13-34 12T-32-7Z" fill="#dcc56c"/><path d="M-20-17q4-16 20-15t20 13q-6 10-21 9T-20-17Z" fill="#d79a55"/><path d="M-9-27q3-10 10-10t9 8q-3 7-10 7t-9-5Z" fill="#b8703f"/></g><path d="M1-31v-20" stroke="#5a3a1c" stroke-width="2"/><path d="M2-51 17-46 2-40Z" fill="#c93f2b"/>`},
+{id:'clim',n:'氣候雨林',x:94,y:254,ch:'氣候系統',d:'觀測站的標籤掉光了！讀氣溫折線與雨量長條，替每張氣候圖找回氣候類型。',
+ a:tree(-28,-6,1.1)+tree(26,-8,1.05)+tree(-2,-12,1.500)+tree(-14,2,.95)+tree(17,3,1.100)},
+{id:'pop',n:'人口村',x:224,y:284,ch:'人口與聚落',d:'讀懂村史與人口金字塔，在人口轉型曲線上點出它屬於哪一期。',
+ a:house(-22,-6,'#2f7fa3')+house(4,-14,'#c93f2b')+house(26,-3,'#8a5aa0')+house(-3,4,'#e08a2a')},
+{id:'farm',n:'邱念農場',x:112,y:458,ch:'農業區位',d:'把作物放進正確的圈層，再調整售價與運費，看農業圈怎麼擴張。',
+ a:`<ellipse cy="-6" rx="46" ry="22" fill="#e6c34f"/><ellipse cy="-7" rx="32" ry="15" fill="#b98a4a"/><ellipse cy="-8" rx="19" ry="9" fill="#5fae4e"/><g stroke="#0002" stroke-width="1.500" fill="none"><ellipse cy="-6" rx="39" ry="18.500"/><ellipse cy="-7" rx="26" ry="12"/></g><path d="M-9-26H9v18H-9Z" fill="#d1432e"/><path d="M3-26h6v18H3Z" fill="#96291b"/><path d="M-12-25-6-35H6l6 10Z" fill="#5a3a3a"/><path d="M-4-17h7v9h-7Z" fill="#fff4dc"/>`},
+{id:'fact',n:'韋伯工業城',x:348,y:354,ch:'工業區位',d:'原料、市場各有拉力。把工廠放到總運費最低的位置，成為最強廠長。',
+ a:`<path d="M-26-60h9L-15-20h-13Z" fill="#8f9aa5"/><path d="M-20-60h3L-15-20h-5Z" fill="#6a747f"/><path d="M-9-52H0L2-20H-11Z" fill="#8f9aa5"/><g class="bob" fill="#fff" opacity=".8"><circle cx="-14" cy="-62" r="4"/><circle cx="-6" cy="-65" r="6"/><circle cx="4" cy="-63" r="4"/></g><path d="M-36-26 -14-38V-26L8-38V-26L32-38V0H-36Z" fill="#e08a2a"/><path d="M20-32 32-38V0H20Z" fill="#a85c14"/><path d="M-30-18h9v7h-9ZM-14-18h9v7h-9ZM2-18h9v7H2Z" fill="#fff0b8"/>`},
+{id:'gis',n:'無人機站',x:232,y:394,ch:'地理資訊與 GIS',d:'操作圖層與環域工具，替避難所、光電場選址，親手做一次疊圖分析。',
+ a:`<path d="M-34 0q34-16 68 0-34 12-68 0Z" fill="#8a9a9c"/><path d="M-24-1q24-9 48 0-24 8-48 0Z" fill="#dfe8e4"/><path d="M-6 3V-5H6V3M-6-1H6" stroke="#c93f2b" stroke-width="2.500" fill="none"/><g class="bob"><path d="M-26-40 0-32 26-40" stroke="#3a4a63" stroke-width="4" fill="none"/><path d="M-12-38h24l-4 14H-8Z" fill="#f4f6f2"/><path d="M4-38h8l-4 14H2Z" fill="#b9c6c6"/><circle cy="-27" r="4" fill="#14333c"/><ellipse cx="-26" cy="-43" rx="15" ry="3.500" fill="#fff" opacity=".85"/><ellipse cx="26" cy="-43" rx="15" ry="3.500" fill="#fff" opacity=".85"/></g>`},
+{id:'urb',n:'地名老街',x:92,y:358,ch:'聚落與都市',d:'崙、坑、澳、湳在說什麼地形？把老地名放回風景裡，再挑戰都市概念。',
+ a:`<path d="M-42-26h26V0h-26Z" fill="#c9653f"/><path d="M-16-32h28V0h-28Z" fill="#e8b65a"/><path d="M12-26h28V0H12Z" fill="#8fb5a8"/><path d="M30-26h10V0H30Z" fill="#6c9488"/><path d="M-45-27q16-14 32 0ZM9-27q17-14 34 0Z" fill="#7d2f25"/><path d="M-19-33q17-17 34 0Z" fill="#9c4030"/><path d="M-42-10h26v4h-26ZM-16-12h28v4h-28ZM12-10h28v4H12Z" fill="#fff4dc"/><path d="M-34-6h10V0h-10ZM-7-8H4V0H-7ZM21-6h10V0H21Z" fill="#4a2a1a"/><path d="M-6-28H2v11h-8Z" fill="#c93f2b"/>`},
+{id:'news',n:'時事瞭望臺',x:330,y:476,ch:'議題與永續',d:'堰塞湖、碳關稅、海峽危機、晶片外移，用地理概念拆解近年時事題組。',
+ a:`<path d="M-20 2-12-38M20 2 12-38M-17-14 15-24M17-14-15-24" stroke="#7a4b2a" stroke-width="4"/><path d="M-22-42h44v6h-44Z" fill="#8a5a2b"/><path d="M-17-60h34v18h-34Z" fill="#fff4dc"/><path d="M6-60h11v18H6Z" fill="#dcc9a4"/><path d="M-24-59 0-76 24-59Z" fill="#2f7fa3"/><path d="M0-76 24-59H8Z" fill="#1f5b78"/><path d="M-12-55h14v8h-14Z" fill="#14333c"/><path d="M2-53 14-57V-45L2-49Z" fill="#f0a81c"/>`},
+{id:'nav',n:'航海指揮部',x:372,y:568,ch:'海峽與航線',d:'在真實世界地圖上，把船開到荷莫茲、麻六甲、曼德等關鍵水道。',
+ a:`<g class="bob"><path d="M-46-14H46L36 4H-38Z" fill="#2f4a78"/><path d="M-41-6H41L36 4H-38Z" fill="#1d3153"/><path d="M-34-26h16v12h-16Z" fill="#e8553d"/><path d="M-17-26H-1v12h-16Z" fill="#f0a81c"/><path d="M0-26h16v12H0Z" fill="#3f9b72"/><path d="M-26-38h16v12h-16Z" fill="#8fb5a8"/><path d="M-9-38H7v12H-9Z" fill="#e8553d"/><path d="M20-42h16v28H20Z" fill="#fff"/><path d="M29-42h7v28h-7Z" fill="#cfd9da"/><path d="M22-37h12v5H22Z" fill="#14333c"/></g>`},
+{id:'sea',n:'洋流港',x:222,y:506,ch:'洋流與漁場',d:'新手船長必修：看緯度與流向，分辨暖流、涼流與寒流，避開濃霧。',
+ a:`<path d="M-44-8H0v6h-44ZM-38-2h4V9h-4ZM-12-2h4V9h-4Z" fill="#8a5a2b"/><g class="bob"><path d="M2-2H48L40 12H10Z" fill="#c93f2b"/><path d="M4 3H45L40 12H10Z" fill="#8c2618"/><path d="M23-2v-42" stroke="#5a3a1c" stroke-width="2.500"/><path d="M21-42V-6H3Q18-20 21-42Z" fill="#fff"/><path d="M26-38V-6H44Q30-18 26-38Z" fill="#dfe9ea"/></g>`}
+];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+let cur='map',dest=null;
+const sum=()=>Object.values(S.stars).reduce((a,b)=>a+b,0), open=()=>P.filter(p=>p.id!='tower'&&S.stars[p.id]>0).length>=5;
+$('#spots').innerHTML=[...P].sort((a,b)=>a.y-b.y).map(p=>{const w=p.n.length*16+14;return `<g class="spot" data-id="${p.id}" data-y="${p.y}" role="button" tabindex="0" aria-label="${p.n}，${p.ch}" transform="translate(${p.x} ${p.y})"><g class="art">${p.a}</g><g class="lbg"><rect class="lb" x="${-w/2}" y="8" width="${w}" height="24" rx="12"/><text y="25.500">${p.n}</text><g transform="translate(0 38)">${[-13,0,13].map(x=>`<use href="#s5" class="st" x="${x}" stroke="#14333c" stroke-width=".8"/>`).join('')}</g></g></g>`}).join('');
+const star=(on,c='#cfd6cd')=>`<svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0-6 1.800-2 6-1.600 2.800 1.300 3.700 5.500 0 3.300-3.700 5.500-2.800 1.300-6-1.600-1.800-2Z" fill="${on?'#f0a81c':c}"/></svg>`;
+function draw(){
+ document.querySelectorAll('.spot').forEach(g=>{const id=g.dataset.id;g.classList.toggle('sel',id==cur);g.querySelectorAll('.st').forEach((s,i)=>s.classList.toggle('on',i<(S.stars[id]||0)))});
+ const p=by[cur];$('#md').innerHTML=P.map(q=>`<circle cx="${q.x}" cy="${q.y}" r="${q.id==cur?20:13}" fill="${S.stars[q.id]?'#f0a81c':'#fff'}" stroke="#14333c" stroke-width="5"/>`).join('');
+ $('#iN').textContent=p.n+'｜'+p.ch;$('#iD').textContent=p.d;const rf=BANK.filter(b=>b.u==cur&&b.r).map(b=>b.r);$('#iR').textContent=rf.length?'近年考點：'+rf[0]:'';
+ const lock=cur=='tower'&&!open();$('#iGo').disabled=lock;$('#iGo').style.opacity=lock?.55:1;
+ $('#iGo').textContent=lock?'再探索幾個地點':dest?'直接進入':S.stars[cur]!=null?'再玩一次':'進入關卡';
+ $('#total').textContent=`已收集 ${sum()}／39 顆星`;$('#tb').style.width=sum()/39*100+'%';
+ $('#map').classList.toggle('lit',S.stars.tower>0);
+}
+/* ---------- 遊戲引擎 ---------- */
+let G=null,tick=0,last=null;
+const st=$('#stage');
+function hud(){$('#pS').textContent=`得分 ${G.s}`;$('#pB').style.width=G.i/G.n*100+'%'}
+const UN=Object.fromEntries(P.filter(p=>p.id!='tower').map(p=>[p.id,p.ch]));
+/* 挑題：答錯的優先，其次沒做過，再來是熟練度低的 */
+const pick=(k,f)=>BANK.filter(b=>f(b)&&!G.used.has(b.id)).map(b=>[b,(S.q[b.id]===0?0:S.q[b.id]==null?1.5:1.5+S.q[b.id])+Math.random()*1.2]).sort((a,b)=>a[1]-b[1]).slice(0,k).map(x=>x[0]);
+/* 挑一整組大考題組：沒做過或答錯多的優先 */
+const group=(u,ex=[])=>{const w=i=>{const l=BANK.filter(b=>b.x==i);return l.reduce((s,b)=>s+(S.q[b.id]===0?0:S.q[b.id]==null?1:2),0)/l.length+Math.random()*.6};
+ const c=EXAM.map((e,i)=>i).filter(i=>(!u||EXAM[i].u==u)&&!ex.includes(i)).sort((a,b)=>w(a)-w(b));return c.length?BANK.filter(b=>b.x===c[0]):[]};
+/* 依單元輪流取整組題組，湊滿 n 題（每組 2 或 3 題，避免剩 1 題） */
+const groups=n=>{const ex=[],l=[];let us=[];for(let k=0;k<500&&l.length<n;k++){if(!us.length)us=sh(Object.keys(UN));const g=group(us.shift(),ex),left=n-l.length-g.length;if(!g.length||left<0||left==1)continue;ex.push(g[0].x);l.push(...g)}return l};
+const stat=(u,g,o)=>{if(!UN[u])return;const v=S.u[u]=S.u[u]||[0,0];v[0]+=g/o;v[1]++};
+const mark=(c,ok)=>{S.q[c.id]=ok?Math.min(5,(S.q[c.id]||0)+1):0};
+const N=k=>{G.n=k+3;hud()};
+function start(id,arg){last=arg?last:document.activeElement;clearInterval(tick);G={id,arg,s:0,m:0,i:0,n:1,w:[],wr:[],t0:Date.now(),used:new Set};$('#pT').textContent=arg?arg.n:by[id].n;$('#play').hidden=false;$('#home').inert=true;$('#play').scrollTop=0;hud();RUN[id](arg);$('#pX').focus({preventScroll:true})}
+function quit(){clearInterval(tick);G=null;$('#play').hidden=true;$('#home').inert=false;draw();wake();last&&last.focus({preventScroll:true})}
+$('#iGo').onclick=()=>start(cur);$('#pX').onclick=quit;
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('#play').hidden)quit();else if(!$('#book').hidden)shut()}});
+const click=(sel,fn)=>st.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+/* got/of：本題得分；note：答錯時寫進筆記 */
+function judge(got,of,why,note){
+ G.s+=got;G.m+=of;G.i++;if(got<of&&note)G.w.push({...note,why});stat(note&&note.u||G.id,got,of);if(note&&note.id)mark(note,got==of);save();got==of?beep(660,880):beep(220);hud();
+ const d=document.createElement('div');d.className='fb'+(got==of?'':got?'':' no');
+ d.innerHTML=`<div class="t">${got==of?sh(['答對了！','漂亮！','完全正確！'])[0]:got?`拿到 ${got}／${of} 分`:'差一點，看這裡'}</div>${note&&got<of?`<div><b>正解：${note.a}</b></div>`:''}<div>${why}</div>${note&&note.r?`<div class="ref">近年考點｜${note.r}</div>`:''}<button class="go">${G.i>=G.n?'看結果':'下一題'}</button>`;
+ st.append(d);const g=G;return new Promise(r=>{const b=d.querySelector('button');b.onclick=()=>{if(G==g){$('#play').scrollTop=0;r()}};b.focus({preventScroll:true});d.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+function choice({fig='',q,sub='',o,a=o[0],why,keep,u,id,r:rf,x,no}){
+ if(typeof fig=='function')fig=fig();if(x!=null)sub='大考題型・'+no;
+ if(id)G.used.add(id);if(G.arg&&u)sub=UN[u]+(x!=null?'・大考題型 '+no:'');
+ const l=keep?o:sh(o);
+ st.innerHTML=`${fig}<div class="q">${q}</div>${sub?`<div class="sub">${sub}</div>`:''}<div class="ops">${l.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>`;
+ return new Promise(r=>click('.ops button',b=>{const v=l[b.dataset.i];st.querySelectorAll('.ops button').forEach((k,i)=>{k.disabled=true;if(l[i]==a)k.classList.add('ok')});if(v!=a)b.classList.add('no');r(judge(v==a?1:0,1,why,{q,a,u,id,r:rf,mine:v,x}))}))}
+async function end(tips){
+ if(!G.x&&UN[G.id]){G.x=1;const g=G;const X=group(G.id);X.forEach(b=>G.used.add(b.id));const L=[...X,...pick(3,b=>b.u==G.id&&!b.cs)].slice(0,3);for(const c of L){await choice(c);if(G!=g)return}}
+ const r=G.s/G.m,n=r>=.9?3:r>=.75?2:r>=.5?1:0,id=G.id,old=S.stars[id]||0;
+ S.stars[id]=Math.max(old,n);S.wrong[id]=G.w.filter(w=>!w.id).map(({q,a,why})=>({q,a,why}));save();report(by[id].n,G.s,G.m,n,G.w);
+ st.innerHTML=`<div class="end"><div class="stars">${[0,1,2].map(i=>star(i<n)).join('')}</div><h3>${['再練一次就懂了','踏上島了','快成專家了','滿星通關！'][n]}</h3><p>得分 ${G.s}／${G.m}${G.w.length?`，${G.w.length} 題已收進錯題本`:'，沒有錯題'}</p></div><div class="fb"><div class="t">帶走三個重點</div><div>${tips.map(t=>`<p style="margin-bottom:8px">${t}</p>`).join('')}</div></div><div class="ops"><button class="go" id="again">再玩一次</button><button id="back">回島上</button></div>`;
+ $('#pB').style.width='100%';$('#again').onclick=()=>start(id);$('#back').onclick=quit;$('#play').scrollTop=0}
+
+/* ---------- 1 等高線 ---------- */
+const g2=(x,y,cx,cy,sx,sy)=>Math.exp(-((x-cx)**2/(2*sx*sx)+(y-cy)**2/(2*sy*sy)));
+const H=(x,y)=>60+520*g2(x,y,100,90,x<100?30:46,44)+400*g2(x,y,225,95,45,42)+230*g2(x,y,102,165,18,42)+170*g2(x,y,228,170,20,42);
+function contour(){let o='';const c=5;
+ for(let L=100;L<=600;L+=50){let d='';for(let x=0;x<320;x+=c)for(let y=0;y<250;y+=c){
+  const v=[H(x,y),H(x+c,y),H(x+c,y+c),H(x,y+c)],q=[[x,y],[x+c,y],[x+c,y+c],[x,y+c]],p=[];
+  for(let k=0;k<4;k++){const j=(k+1)%4;if((v[k]<L)!=(v[j]<L)){const t=(L-v[k])/(v[j]-v[k]);p.push((q[k][0]+(q[j][0]-q[k][0])*t).toFixed(1)+' '+(q[k][1]+(q[j][1]-q[k][1])*t).toFixed(1))}}
+  for(let k=0;k+1<p.length;k+=2)d+=`M${p[k]}L${p[k+1]}`}
+  o+=`<path d="${d}" fill="none" stroke="#8a4f1d" stroke-width="${L%250?1:2.2}"/>`}return o}
+/* 高度註記：從 (x,y) 沿角度 a 往外找到高度 L 的位置，字頭朝上坡 */
+const elev=(L,x,y,a)=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);let k=0;while(H(x+c*k,y+n*k)>L&&k<300)k+=.25;const X=x+c*k,Y=y+n*k,gx=H(X+1,Y)-H(X-1,Y),gy=H(X,Y+1)-H(X,Y-1);let t=Math.atan2(gx,-gy)*180/Math.PI;if(t>90)t-=180;if(t<-90)t+=180;
+ return `<text transform="translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${t.toFixed(0)})" y="4" text-anchor="middle" fill="#6b3510" stroke="#eef0cf" stroke-width="4" paint-order="stroke" style="font:700 11.500px 'Noto Sans TC',sans-serif">${L}</text>`};
+const top=(x,y)=>{let b=[x,y,0];for(let i=-25;i<=25;i++)for(let j=-25;j<=25;j++){const h=H(x+i,y+j);if(h>b[2])b=[x+i,y+j,h]}return `<path d="M${b[0]} ${b[1]-5}l5 8.500h-10Z" fill="#6b3510"/><text x="${b[0]}" y="${b[1]+15}" text-anchor="middle" fill="#6b3510" stroke="#eef0cf" stroke-width="4" paint-order="stroke" style="font:700 11.500px 'Noto Sans TC',sans-serif">${Math.round(b[2])}</text>`};
+const CT=contour()+[[500,100,95,-75],[250,100,95,-100],[250,225,100,-60],[400,225,100,40],[400,100,95,125],[100,225,100,32],[250,225,150,60],[100,100,150,150],[250,100,150,172]].map(e=>elev(...e)).join('')+top(100,92)+top(225,97);
+const MK={saddle:[163,92],valley:[164,168],ridge:[102,178],steep:[66,84],flat:[285,226]};
+const profile=(f)=>{let d='M10 70';for(let i=0;i<=100;i++)d+=`L${10+i*1.6} ${(74-f(i/100)*.1).toFixed(1)}`;return `<svg viewBox="-24 0 204 98" style="max-width:270px;margin:0">${[200,400,600].map(h=>`<path d="M8 ${74-h*.1}H172" stroke="var(--line)"/><text class="tx" x="4" y="${78-h*.1}" text-anchor="end" style="font-size:11px">${h}</text>`).join('')}<path d="${d}L170 78H10Z" fill="#d79a55" stroke="#8a4f1d"/><text class="tx" x="10" y="93">西</text><text class="tx" x="157" y="93">東</text></svg>`};
+async function gMap(){N(5);
+ const ks=sh(Object.keys(MK)),nm='甲乙丙丁戊',let_=k=>nm[ks.indexOf(k)];
+ const base=(ln='')=>`<svg viewBox="0 0 320 250" aria-label="等高線地圖"><rect width="320" height="250" rx="10" fill="#eef0cf"/>${CT}${ln}`;
+ const pick=(k,q,why)=>{st.innerHTML=base()+ks.map((z,i)=>`<g class="mk" data-k="${z}" role="button" tabindex="0" aria-label="${nm[i]}" style="cursor:pointer"><circle cx="${MK[z][0]}" cy="${MK[z][1]}" r="20" fill="transparent"/><circle cx="${MK[z][0]}" cy="${MK[z][1]}" r="11" fill="#fff" stroke="#14333c" stroke-width="2"/><text x="${MK[z][0]}" y="${MK[z][1]+4.500}" text-anchor="middle" fill="#14333c" style="font:700 13px 'Noto Sans TC',sans-serif">${nm[i]}</text></g>`).join('')+`</svg><div class="q">${q}</div><div class="sub">直接點地圖上的代號。等高距 50 公尺，數字為海拔高度（公尺），粗線為計曲線，▲ 為山頂。</div>`;
+  return new Promise(r=>{let done=0;const f=b=>{if(done)return;done=1;const v=b.dataset.k,c=t=>st.querySelector(`[data-k=${t}] circle+circle`);c(k).setAttribute('fill','#8fe0ae');if(v!=k)c(v).setAttribute('fill','#ff9c86');r(judge(v==k?1:0,1,why,{q,a:let_(k)+'（'+{saddle:'兩山頭間的低處',valley:'等高線凹向高處',ridge:'等高線凸向低處',steep:'等高線最密集'}[k]+'）'}))};click('.mk',f);st.querySelectorAll('.mk').forEach(b=>b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(b)}})})};
+ for(const t of sh([['saddle','哪一點是「鞍部」，最適合開闢越嶺道路？','鞍部夾在兩個山頭之間，是稜線上的相對低點，古道與越嶺公路常從這裡通過。'],['valley','哪一點位於「山谷」，下雨時最可能匯集成溪流？','山谷的等高線向「高處」彎，兩側較高，水往中間匯集。'],['ridge','哪一點位於「山脊」，可作為分水嶺？','山脊的等高線向「低處」凸出，雨水由此往兩側分流。'],['steep','哪一點附近的坡度最陡？','同一張圖上等高距固定，等高線越密，代表水平距離越短、坡度越陡。']]))await pick(...t);
+ const t=i=>H(10+i*300,92),A=profile(t),B=profile(i=>t(1-i)),C=profile(i=>60+520*g2(i,0,.5,0,.16,1));
+ await choice({fig:base('<path d="M10 92H310" stroke="#c93f2b" stroke-width="3" stroke-dasharray="7 5"/><text x="12" y="84" fill="#96291b" style="font:700 14px sans-serif">西</text><text x="294" y="84" fill="#96291b" style="font:700 14px sans-serif">東</text>')+'</svg>',q:'沿紅線由西向東切開，會看到哪一張地形剖面？',sub:'數字為海拔高度（公尺），剖面圖左側也標有高度。',o:[A,B,C],why:'西側山頭等高線圈數較多、西坡又密集，所以西峰較高且西坡陡；中間經過鞍部，再到較低的東峰。'}).then(()=>{const w=G.w.at(-1);if(w&&w.a==A)w.a='西峰較高且西坡陡、東峰較低，中間為鞍部的雙峰剖面'});
+ end(['等高線凸向低處是山脊，凸向高處是山谷。','等高線越密，坡越陡；坡度＝高差 ÷ 水平距離。','TM2 座標單位是公尺，可直接用座標差算距離。'])}
+
+/* ---------- 2 地形 ---------- */
+const AG=['河流','海岸','冰河','風','石灰岩溶蝕'],PR=['侵蝕','堆積'];
+const LF=[['V 型谷',0,0,'河流上游坡陡流急，以向下侵蝕為主，切出 V 型谷。'],['壺穴',0,0,'漩渦挾帶礫石旋轉磨蝕河床，形成圓形凹洞。'],['沖積扇',0,1,'河流出谷口坡度驟減、流速變慢，砂石呈扇狀堆積。'],['三角洲',0,1,'河流注入海洋或湖泊，流速減緩使泥沙堆積於河口。'],['曲流的滑走坡',0,1,'曲流凸岸流速慢，泥沙堆積成緩坡；對面的凹岸則是侵蝕形成的切割坡。'],
+['海蝕凹壁',1,0,'波浪打擊崖腳，侵蝕出向內凹的壁面。'],['海蝕柱',1,0,'海蝕拱頂部崩落後，孤立在海中的岩柱。'],['沙嘴',1,1,'沿岸流搬運的砂礫在海灣口或岬角處堆積延伸。'],['濱外沙洲',1,1,'波浪與沿岸流將沙堆積於外海，沙洲內側常形成潟湖。'],['連島沙洲',1,1,'島嶼背後波浪減弱，泥沙堆積連接陸地與島嶼，形成陸連島。'],
+['U 型谷',2,0,'冰河對谷底與谷壁同時刨蝕，形成寬而平底的槽谷。'],['冰斗',2,0,'冰雪在山坡凹處挖蝕，形成半圓形圍谷。'],['峽灣',2,0,'冰河槽在冰河退卻、海水入侵後形成狹長深灣。'],['冰磧丘',2,1,'冰河融化後，留下大小混雜、淘選度差的冰磧物。'],
+['新月丘',3,1,'風沙堆積而成，迎風坡緩、背風坡陡，兩翼尖端指向下風處。'],['黃土高原的黃土層',3,1,'風將內陸乾燥區的細粉沙吹送、堆積；高原上的溝壑則是流水後來切割的。'],['風蝕蕈（蕈狀岩）',3,0,'乾燥區近地面風沙多，岩石下部磨蝕較強，形成上大下小的形狀。'],['雅丹',3,0,'風沿盛行風向吹蝕較軟的沉積層，留下平行的壟脊與溝槽。'],
+['滲穴（石灰阱）',4,0,'含二氧化碳的水溶蝕石灰岩，在地表形成漏斗狀窪地。'],['石林',4,0,'水沿石灰岩節理溶蝕，留下林立的石柱。'],['鐘乳石',4,1,'含碳酸氫鈣的水滴釋出二氧化碳，碳酸鈣沉澱堆積於洞頂。']];
+async function gLand(){N(8);
+ for(const [n,a,p,why] of sh(LF).slice(0,8)){
+  st.innerHTML=`<div class="card t">${n}</div><div class="tm"><i></i></div><div class="q">主要營力是？</div><div class="ops s" data-g="a">${AG.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div class="q">主要作用是？</div><div class="ops s" data-g="p">${PR.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div>`;
+  await new Promise(r=>{const pk={},T=20;let left=T;
+   const fin=()=>{clearInterval(tick);const ok={a,p};let s=0;for(const g of['a','p']){st.querySelectorAll(`[data-g=${g}] button`).forEach((b,i)=>{b.disabled=true;if(i==ok[g])b.classList.add('ok');else if(i==pk[g])b.classList.add('no')});if(pk[g]===ok[g])s++}
+    r(judge(s,2,(left<=0?'岩漿來了，時間到！':'')+why,{q:n+'的成因？',a:AG[a]+'・'+PR[p]+'作用'}))};
+   click('.ops button',b=>{const g=b.parentNode.dataset.g;pk[g]=+b.dataset.i;b.parentNode.querySelectorAll('button').forEach(k=>k.classList.toggle('pk',k==b));if(pk.a!=null&&pk.p!=null)fin()});
+   clearInterval(tick);tick=setInterval(()=>{left-=.1;const i=st.querySelector('.tm i');if(i)i.style.width=Math.max(0,left/T*100)+'%';if(left<=0)fin()},100)})}
+ end(['流速（風速）變大以侵蝕搬運為主，變小就開始堆積。','V 型谷是河流下切，U 型谷是冰河刨蝕。','冰河堆積物大小混雜，河流與風的堆積物淘選度較佳。'])}
+
+/* ---------- 3 氣候 ---------- */
+const CL=[['熱帶雨林氣候','新加坡',[26.5,27,27.5,28,28.3,28.3,27.9,27.8,27.6,27.6,27,26.4],[235,113,171,154,171,131,155,149,157,155,259,330],['熱帶季風氣候','熱帶莽原氣候','副熱帶季風氣候'],'全年高溫、年溫差極小，各月都有豐沛雨量，沒有明顯乾季。'],
+['熱帶季風氣候','仰光',[25,27,29,31,29.5,27.5,27,27,27.5,28,27.5,25.5],[5,3,8,20,300,550,600,600,380,200,60,8],['熱帶雨林氣候','熱帶莽原氣候','副熱帶季風氣候'],'全年高溫，夏季受海洋季風影響，雨量極大且集中，乾溼季對比強烈。'],
+['熱帶莽原氣候','巴馬科',[25,28,31,33,33,30,28,27,27.5,28.5,27,25],[0,0,3,20,55,125,225,290,195,65,3,0],['熱帶季風氣候','熱帶沙漠氣候','地中海型氣候'],'全年高溫、乾溼季分明，但雨季雨量遠少於熱帶季風氣候。'],
+['熱帶沙漠氣候','開羅',[14,15,18,22,25,28,28.5,28.5,27,24,19.5,15],[5,4,4,1,0,0,0,0,0,1,4,6],['熱帶莽原氣候','地中海型氣候','寒帶苔原氣候'],'終年受副熱帶高壓籠罩，全年幾乎無雨。'],
+['地中海型氣候','雅典（北半球）',[10,10.5,12.5,16,21,26,29,29,24.5,19.5,15,11.5],[57,47,41,31,23,11,6,6,33,53,64,68],['溫帶海洋性氣候','副熱帶季風氣候','熱帶沙漠氣候'],'夏季受副熱帶高壓控制而乾熱，冬季受西風影響而溫溼，雨熱不同期。'],
+['地中海型氣候','伯斯（南半球）',[24.5,25,23,19.5,16.5,14,13,13.5,15,17,20.5,22.5],[17,13,19,36,87,128,145,123,80,40,24,10],['溫帶海洋性氣候','副熱帶季風氣候','熱帶莽原氣候'],'最冷月在 7 月，可知在南半球。6 至 8 月是冬季且多雨，夏季乾燥，仍是夏乾冬雨。'],
+['溫帶海洋性氣候','倫敦',[5.5,5.5,8,10,13.5,16.5,19,18.5,16,12.5,8.5,6],[55,41,42,44,49,45,45,50,49,69,59,55],['地中海型氣候','溫帶大陸性氣候','溫帶季風氣候'],'終年受西風與暖流調節，冬暖夏涼，各月雨量平均。'],
+['副熱帶季風氣候','上海',[5,6.5,10.5,16,21,24.5,29,28.5,25,20,13.5,7.5],[74,59,94,74,84,182,146,214,87,56,52,44],['溫帶季風氣候','地中海型氣候','溫帶海洋性氣候'],'夏季炎熱多雨，最冷月均溫仍高於 0°C，這是與溫帶季風氣候的分界。'],
+['溫帶季風氣候','北京',[-3,0,7,15,21,25,27,26,21,13.5,5,-1],[3,5,8,21,38,72,170,114,55,28,9,2],['副熱帶季風氣候','溫帶海洋性氣候','寒帶苔原氣候'],'最冷月均溫低於 0°C，雨量高度集中在夏季，冬季乾冷。'],
+['溫帶大陸性氣候','莫斯科',[-7,-6,-1,7,13.5,17,19.5,17.5,11.5,5.5,-1,-5],[53,44,39,37,61,78,84,78,66,70,52,51],['溫帶海洋性氣候','寒帶苔原氣候','副熱帶季風氣候'],'深居內陸、年溫差大，冬季嚴寒，雨量以夏季稍多。'],
+['寒帶苔原氣候','烏特恰維克（阿拉斯加）',[-25,-26,-25,-17,-6,2,5,4,0,-8,-17,-22],[4,4,3,5,6,9,25,27,18,12,6,5],['溫帶大陸性氣候','溫帶季風氣候','熱帶沙漠氣候'],'最暖月均溫介於 0 至 10°C，樹木難以生長。']];
+function climo(T,R){const mx=Math.max(...R)>350?700:350,y=t=>150-(t+30)/70*130,s=[];
+ for(let t=-30;t<=40;t+=10)s.push(`<path d="M36 ${y(t)}H284" stroke="var(--line)" stroke-width="${t?1:2}"/><text class="tx" x="30" y="${y(t)+4}" text-anchor="end">${t}</text>`);
+ for(let k=0;k<=1;k+=.5)s.push(`<text class="tx" x="290" y="${154-k*130}">${mx*k}</text>`);
+ s.push(...R.map((r,i)=>`<rect x="${41+i*20.200}" y="${150-r/mx*130}" width="15" height="${r/mx*130}" fill="#3d9ed1" rx="1.500"/>`),`<path d="M${T.map((t,i)=>`${48.500+i*20.200} ${y(t).toFixed(1)}`).join('L')}" fill="none" stroke="var(--coral)" stroke-width="3.500" stroke-linejoin="round"/>`);
+ s.push(...T.map((_,i)=>i%2?'':`<text class="tx" x="${48.500+i*20.200}" y="168" text-anchor="middle">${i+1}</text>`));
+ return `<svg viewBox="0 0 322 174" aria-label="氣候圖"><text class="tx" x="2" y="10">°C</text><text class="tx" x="290" y="10">毫米</text>${s.join('')}</svg>`}
+const DR=['北','東北','東','東南','南','西南','西','西北'];
+function rose(k){const L=DR.map((_,i)=>{const d=Math.min((i-k+8)%8,(k-i+8)%8);return [82,50,26,15,20][d]});
+ return `<svg viewBox="0 0 240 220" style="max-height:36vh" aria-label="風花圖">${[28,56,84].map(r=>`<circle cx="120" cy="110" r="${r}" fill="none" stroke="var(--line)"/>`).join('')}${L.map((l,i)=>`<path transform="rotate(${i*45} 120 110)" d="M120 110 111 ${110-l}H129Z" fill="#3d9ed1"/>`).join('')}${DR.map((n,i)=>`<text class="tx" x="${120+99*Math.sin(i*Math.PI/4)}" y="${114.500-99*Math.cos(i*Math.PI/4)}" text-anchor="middle">${n}</text>`).join('')}</svg>`}
+async function gClim(){N(7);for(const [a,c,T,R,o,why] of sh(CL).slice(0,6))await choice({fig:climo(T,R),q:'這是哪一種氣候？',sub:'折線是月均溫，長條是月雨量，橫軸為月份。留意右側雨量刻度會變動。',o:[a,...o],why:`觀測站：${c}。${why}`}).then(()=>{const w=G.w.at(-1);if(w&&w.why.includes(c))w.q=c+'的氣候類型？'});
+ const k=Math.random()*8|0;await choice({fig:rose(k),q:'根據風花圖，此地最盛行的風是？',sub:'長度代表該風向出現的頻率。',o:[0,4,2,6].map(j=>DR[(k+j)%8]+'風'),why:`風花圖的長條指向風「吹來」的方向，最長的是${DR[k]}方，所以是${DR[k]}風。若問煙會飄往哪裡，方向正好相反。`});
+ end(['先看最冷月判斷冷熱帶，再看雨量集中在哪一季。','夏乾冬雨就是地中海型；最冷月 0°C 可分開副熱帶與溫帶季風。','最熱月出現在 1 月前後，代表在南半球。'])}
+
+/* ---------- 4 洋流 ---------- */
+const PT={黑潮:[[123,18],[122.5,23],[127,28],[134,32],[143,36]],墨西哥灣流:[[-80,25],[-79,31],[-73,37],[-60,41]],北大西洋暖流:[[-45,44],[-28,50],[-12,57],[5,65]],東澳洋流:[[155,-18],[156,-26],[154.5,-34],[152,-40]],巴西洋流:[[-34,-9],[-37,-18],[-44,-27],[-52,-36]],莫三比克洋流:[[43,-13],[39,-20],[35.5,-27],[30,-34]],加利福尼亞洋流:[[-129,46],[-126,38],[-120,30],[-114,22]],加那利洋流:[[-13,40],[-14,33],[-18,26],[-20,16]],秘魯洋流:[[-76,-42],[-75,-30],[-73,-20],[-82,-7]],本吉拉洋流:[[15,-35],[12,-27],[9,-19],[4,-11]],西澳洋流:[[111,-36],[110,-29],[109,-23],[104,-16]],親潮:[[166,55],[159,49],[151,44],[144.5,40]],拉布拉多洋流:[[-60,64],[-56,57],[-51,52],[-48,45]],東格陵蘭洋流:[[-12,77],[-18,71],[-30,66],[-42,60]]};
+/* 世界地圖視窗：cx,cy 為中心經緯度，w 為經度寬 */
+const world=(cx,cy,w,inner,h=w*.64,x='')=>{const X=cx-w/2,Y=-cy-h/2,f=w/26;return `<svg viewBox="${X} ${Y} ${w} ${h}" ${x} aria-label="世界地圖局部"><rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="#2a93a8"/><g fill="#ecd29a" stroke="#a9803f" stroke-width=".7">${[-360,0,360].map(d=>`<use href="#land" x="${d}"/>`).join('')}</g>${[60,30,0,-30,-60].filter(l=>-l>Y+f&&-l<Y+h-f*.3).map(l=>`<path d="M${X} ${-l}h${w}" stroke="${l?'#fff':'#ffd45c'}" stroke-opacity="${l?.6:1}" stroke-width="${w/260}" stroke-dasharray="${l?`${w/80} ${w/60}`:'none'}"/><text x="${X+w*.012}" y="${-l-w*.01}" fill="#14333c" stroke="#fff" stroke-width="${w/110}" paint-order="stroke" style="font:700 ${f}px 'Noto Sans TC',sans-serif">${l?Math.abs(l)+'°'+(l>0?'N':'S'):'赤道'}</text>`).join('')}${inner}</svg>`};
+const KD=['暖流','涼流','寒流'];
+const OC=[['黑潮','北太平洋西側','wN',0,'由低緯流向高緯，水溫高於周圍海水，流經臺灣東部。'],['墨西哥灣流','北大西洋西側','wN',0,'自低緯沿北美東岸北上，之後接續北大西洋暖流。'],['北大西洋暖流','北大西洋東北側','dr',0,'把熱量送往西北歐，使挪威沿岸冬季港口不結冰。'],['東澳洋流','南太平洋西側','wS',0,'由低緯向南流，溫暖澳洲東岸。'],['莫三比克洋流','南印度洋西側','wS',0,'由低緯沿非洲東南岸向南流，溫暖南非東岸。'],['巴西洋流','南大西洋西側','wS',0,'由赤道附近向南流往較高緯度。'],
+['加利福尼亞洋流','北太平洋東側','eN',1,'由中緯流向低緯，使舊金山夏季涼爽多霧。'],['加那利洋流','北大西洋東側','eN',1,'由中緯流向低緯，流經撒哈拉西岸，加強當地乾燥。'],['秘魯洋流','南太平洋東側','eS',1,'由中緯向北流往低緯，沿岸湧升流帶來養分，形成秘魯漁場。'],['本吉拉洋流','南大西洋東側','eS',1,'由中緯流向低緯，流經非洲西南岸，與納米比沙漠的乾燥有關。'],['西澳洋流','南印度洋東側','eS',1,'由中緯向北流往低緯。'],
+['親潮','北太平洋西北側','cN',2,'來自極區附近的寒冷海水，與黑潮交會形成北海道漁場，也多海霧。'],['拉布拉多洋流','北大西洋西北側','cN',2,'來自極區，挾帶冰山南下，與灣流交會於紐芬蘭外海。'],['東格陵蘭洋流','北大西洋北側','cN',2,'自北極海流出，沿格陵蘭東岸南下。']];
+const curFig=n=>{const p=PT[n],xs=p.map(c=>c[0]),ys=p.map(c=>c[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,a=p.map(c=>[c[0],-c[1]]);
+ return world(cx,cy,92,`<defs><marker id="ah" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3.200" markerHeight="3.200" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#fff"/></marker></defs><path d="M${a[0]}Q${a[1]} ${(a[1][0]+a[2][0])/2} ${(a[1][1]+a[2][1])/2}T${a[a.length-1]}" fill="none" stroke="#14333c" stroke-width="3.400" stroke-linecap="round" opacity=".5"/><path d="M${a[0]}Q${a[1]} ${(a[1][0]+a[2][0])/2} ${(a[1][1]+a[2][1])/2}T${a[a.length-1]}" fill="none" stroke="#fff" stroke-width="2.400" marker-end="url(#ah)"/>`)};
+async function gSea(){N(8);
+ const pick=[...sh(OC.filter(c=>c[3]==0)).slice(0,3),...sh(OC.filter(c=>c[3]==1)).slice(0,3),...sh(OC.filter(c=>c[3]==2)).slice(0,2)];
+ for(const [n,w,k,a,why] of sh(pick))await choice({fig:curFig(n),q:`${n}是哪一種洋流？`,sub:`${w}。白色箭頭是流向，注意它往高緯還是低緯流。`,o:KD,a:KD[a],keep:1,why});
+ end(['流向高緯是暖流；從中緯流向低緯、位於大洋東側的是涼流。','寒流來自極區附近，常見於中高緯大洋西側，如親潮。','寒暖流交會：漁場與霧；涼流沿岸：乾燥與霧。'])}
+
+/* ---------- 5 韋伯 ---------- */
+const FA=[{n:'製糖廠',t:'每產 1 噸糖要用約 8 噸甘蔗，另需少量燃料。',w:[8,1,1],l:['甘蔗田','燃料','市場'],p:[[50,175],[230,190],[190,45]],why:'甘蔗加工後重量大減，屬失重原料，工廠應緊靠原料產地，是「原料指向」。'},
+{n:'飲料裝瓶廠',t:'水到處都有，只需運送少量濃縮糖漿與瓶胚，成品又重又占空間。',w:[.4,.4,3],l:['糖漿','瓶胚','市場'],p:[[45,60],[70,190],[240,120]],why:'使用遍在原料（水），成品比外運原料更重，應靠近市場，是「市場指向」。'},
+{n:'鋼鐵廠',t:'每產 1 噸鋼需約 1.4 噸鐵礦、0.8 噸煤，鋼材送往市場。',w:[1.4,.8,1],l:['鐵礦','煤礦','市場'],p:[[60,60],[80,195],[245,130]],why:'三方拉力相近，沒有一方大於其他兩方之和，最佳點落在三角形內，並偏向拉力最大的鐵礦。'},
+{n:'家具組裝廠',t:'木板、五金與成品的運量完全相同。',w:[1,1,1],l:['木板','五金','市場'],p:[[60,180],[150,40],[255,175]],why:'三個拉力相等時，最佳點到三個頂點的連線兩兩夾角為 120°。'}];
+const TV=[[150,14],[34,196],[266,196]],tp=v=>[0,1].map(k=>(v[0]*TV[0][k]+v[1]*TV[1][k]+v[2]*TV[2][k])/100);
+function tri(v){const C=['var(--coral)','#3d86b8','var(--ok)'];let g='';for(let k=20;k<100;k+=20){const L=[[[k,100-k,0],[k,0,100-k]],[[0,k,100-k],[100-k,k,0]],[[100-k,0,k],[0,100-k,k]]];L.forEach(([a,b],i)=>{const p=tp(a),q=tp(b);g+=`<path d="M${p}L${q}" stroke="${C[i]}" stroke-opacity=".55"/><text x="${p[0]+[-13,2,14][i]}" y="${p[1]+[4,16,4][i]}" text-anchor="middle" fill="${C[i]}" style="font:13px 'Noto Sans TC',sans-serif">${k}</text>`})}const p=tp(v);
+ return `<svg viewBox="0 0 300 236" aria-label="產業結構三角圖"><path d="M${TV.join('L')}Z" fill="none" stroke="var(--ink)" stroke-width="2"/>${g}<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#f0a81c" stroke="var(--ink)" stroke-width="2"/><g style="font:700 13px 'Noto Sans TC',sans-serif" text-anchor="middle"><text x="205" y="20" fill="${C[0]}">一級 100%</text><text x="44" y="230" fill="${C[1]}">二級 100%</text><text x="256" y="230" fill="${C[2]}">三級 100%</text></g></svg>`}
+async function gFact(){N(5);
+ for(const f of FA){const C=(x,y)=>f.p.reduce((s,q,i)=>s+f.w[i]*Math.hypot(x-q[0],y-q[1]),0);let bst=[0,0,1e9];for(let x=20;x<=285;x+=1.500)for(let y=20;y<=215;y+=1.500){const c=C(x,y);if(c<bst[2])bst=[x,y,c]}f.p.forEach(q=>{const c=C(...q);if(c<=bst[2]+.01)bst=[q[0],q[1],c]});
+  let X=[150,120],done=0;
+  st.innerHTML=`<svg viewBox="0 0 310 235" style="cursor:crosshair" aria-label="工業區位地圖"><rect width="310" height="235" rx="12" fill="#b9d98a"/><path d="M${f.p.map(q=>q.join(' ')).join('L')}Z" fill="#fff" fill-opacity=".28" stroke="#5c7f3a" stroke-dasharray="5 5"/><g id="rp"></g>${f.p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="12" fill="${i<2?'#7a4b2a':'#2f5fa3'}"/><text x="${q[0]}" y="${q[1]+(q[1]<70?-17:37)}" text-anchor="middle" fill="#14333c" style="font:700 13px 'Noto Sans TC',sans-serif">${f.l[i]} ×${f.w[i]}</text>`).join('')}<g id="bs"></g><g id="fc"><path d="M-14 9V-8L-5-14V-8L4-14V-8L14-14V9Z" fill="#c93f2b" stroke="#fff" stroke-width="2"/></g></svg><div class="q">${f.n}該蓋在哪裡？</div><div class="sub">${f.t}點地圖移動紅色工廠，線越粗代表運量越大。</div><div class="card" style="padding:12px;font-size:26px"><span class="t" id="co"></span></div><button class="go" id="cf">就蓋在這裡</button><div class="sub">數值為教學簡化。也可用方向鍵移動工廠。</div>`;
+  const sv=st.querySelector('svg');sv.tabIndex=0;
+  const dr=()=>{$('#fc').setAttribute('transform',`translate(${X})`);$('#rp').innerHTML=f.p.map((q,i)=>`<path d="M${q}L${X}" stroke="#14333c" stroke-opacity=".6" stroke-linecap="round" stroke-width="${1.500+f.w[i]*1.300}"/>`).join('');$('#co').textContent='總運費 '+Math.round(C(...X))};dr();
+  const mv=e=>{if(done)return;const b=sv.getBoundingClientRect(),k=Math.min(b.width/310,b.height/235);X=[(e.clientX-b.left-(b.width-310*k)/2)/k,(e.clientY-b.top-(b.height-235*k)/2)/k].map((v,i)=>Math.max(14,Math.min(i?220:296,v)));dr()};
+  sv.onpointerdown=mv;sv.onpointermove=e=>{if(e.buttons)mv(e)};sv.style.touchAction='none';
+  sv.onkeydown=e=>{const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d&&!done){e.preventDefault();X=[Math.max(14,Math.min(296,X[0]+d[0])),Math.max(14,Math.min(220,X[1]+d[1]))];dr()}};
+  await new Promise(r=>$('#cf').onclick=()=>{done=1;$('#cf').remove();const ex=C(...X)/bst[2]-1,s=ex<.04?3:ex<.13?2:ex<.3?1:0;$('#bs').innerHTML=`<circle cx="${bst[0]}" cy="${bst[1]}" r="21" fill="none" stroke="#ffd45c" stroke-width="5"/>`;
+   r(judge(s,3,`你的運費比最低值高 ${Math.round(ex*100)}%，黃圈是最佳點（總運費 ${Math.round(bst[2])}）。${f.why}`,{q:f.n+'的最佳區位？',a:['靠近甘蔗田','靠近市場','三角形內，偏向鐵礦','三角形內，三邊拉力平衡處'][FA.indexOf(f)]}))})}
+ const v=sh([[10,30,60],[60,30,10],[20,50,30],[50,10,40],[10,20,70]])[0],T=x=>`一級 ${x[0]}%、二級 ${x[1]}%、三級 ${x[2]}%`;
+ await choice({fig:tri(v),q:'黃點代表某國的就業結構，正確讀值是？',sub:'越靠近某頂點，該級產業比例越高。同色的線與數字是一組。',o:[v,[v[1],v[2],v[0]],[v[2],v[0],v[1]],[v[0],v[2],v[1]]].map(T),why:`從黃點沿平行「對邊」的線讀到同色刻度：${T(v)}。三者合計必為 100%。一級比例高多為低度開發，三級比例高多為已開發。`});
+ end(['失重原料靠近產地，增重或遍在原料靠近市場。','韋伯模型以總運費最低為首要考量，再修正勞工與聚集因素。','現代高科技業運費占比低，更重視人才、園區聚集與政策。'])}
+
+/* ---------- 6 邱念 ---------- */
+const CO=['#5fae4e','#c98f35','#8d6bb0'];
+function rent(cs,label=1){const R=d=>cs.map(c=>c.r-c.t*d),X=d=>40+d*13,Y=r=>150-r*1;let s='';
+ for(let d=0;d<20;d+=.25){const v=R(d),m=Math.max(...v);if(m>0)s+=`<rect x="${X(d)}" y="152" width="3.600" height="16" fill="${CO[v.indexOf(m)]}"/>`}
+ const top=Math.max(130,...cs.map(c=>c.r))+4,k=130/top,y=r=>150-r*k;
+ return `<svg viewBox="0 0 320 200" aria-label="地租曲線圖"><path d="M40 16V152H306" fill="none" stroke="var(--ink)" stroke-width="1.500"/>${cs.map((c,i)=>{const e=Math.min(20,c.r/c.t);return `<path d="M${X(0)} ${y(c.r)}L${X(e)} ${y(c.r-c.t*e)}" stroke="${CO[i]}" stroke-width="4"/>${label?`<text class="tx" x="${X(0)+8+i*4}" y="${y(c.r)-(i?7:5)+(i==0?2:0)}" style="font-weight:700">${c.n}</text>`:''}`}).join('')}${s}<text class="tx" x="4" y="14">地租</text>${[0,5,10,15,20].map(d=>`<text class="tx" x="${X(d)}" y="184" text-anchor="middle">${d}</text>`).join('')}<text class="tx" x="40" y="198">與市場距離（公里）</text></svg>`}
+const rings=(cl)=>`<svg viewBox="0 0 300 170" style="max-height:30vh"><g stroke="#fff" stroke-width="2"><ellipse cx="150" cy="85" rx="145" ry="80" fill="${cl[2]}"/><ellipse cx="150" cy="85" rx="98" ry="54" fill="${cl[1]}"/><ellipse cx="150" cy="85" rx="52" ry="28" fill="${cl[0]}"/></g><rect x="128" y="74" width="44" height="22" rx="11" fill="#14333c"/><g text-anchor="middle" fill="#fff" style="font:700 13px 'Noto Sans TC',sans-serif"><text x="150" y="90">市場</text><text x="150" y="132" fill="#14333c">第二圈</text><text x="150" y="158" fill="#14333c">第三圈</text><text x="150" y="69" fill="#14333c">第一圈</text></g></svg>`;
+async function gFarm(){N(4);
+ const place=async cs=>{const l=sh(cs.map((c,i)=>i)),pk=[];
+  st.innerHTML=`<div id="rg">${rings(['#dfe6c8','#dfe6c8','#dfe6c8'])}</div><div class="q">由內圈到外圈，依序點選該種什麼？</div><table><tr><th>作物</th><th>扣除生產成本後收益</th><th>每公里運費</th></tr>${l.map(i=>`<tr><td><b>${cs[i].n}</b></td><td>${cs[i].r}</td><td>${cs[i].t}</td></tr>`).join('')}</table><div class="ops s">${l.map(i=>`<button data-i="${i}">${cs[i].n}</button>`).join('')}</div><button id="un" style="justify-self:start">重選</button>`;
+  const pt=()=>{$('#rg').innerHTML=rings([0,1,2].map(i=>pk[i]==null?'#dfe6c8':CO[pk[i]]));st.querySelectorAll('.ops button').forEach(b=>{const k=pk.indexOf(+b.dataset.i);b.classList.toggle('pk',k>=0);b.textContent=cs[b.dataset.i].n+(k>=0?`（第${'一二三'[k]}圈）`:'')})};
+  await new Promise(r=>{$('#un').onclick=()=>{pk.length=0;pt()};click('.ops button',b=>{const i=+b.dataset.i;if(pk.includes(i))return;pk.push(i);pt();if(pk.length==3){st.querySelectorAll('button').forEach(b=>b.disabled=true);$('#un').remove();st.insertAdjacentHTML('beforeend',rent(cs));const s=pk.filter((v,k)=>v==k).length;r(judge(s,3,'每個距離都由付得起最高地租的作物取得土地。運費越高，地租線越陡，越要靠近市場；圖下色帶就是各圈範圍。',{q:cs.map(c=>c.n).sort().join('、')+'由內到外的圈層順序？',a:cs.map(c=>c.n).join(' → ')}))}})})};
+ const A=[{n:'蔬菜',r:100,t:10},{n:'小麥',r:60,t:4},{n:'放牧',r:30,t:1}];
+ const slide=async(q,sub,k,min,max,from,tar,why,a)=>{const cs=A.map(c=>({...c}));cs[0][k]=from;const rad=()=>(cs[0].r-60)/(cs[0].t-4);
+  st.innerHTML=`<div id="rg"></div><div class="q">${q}</div><div class="sub">${sub}</div><label class="t" for="sl" id="sv" style="font-size:20px"></label><input type="range" id="sl" min="${min}" max="${max}" step="${k=='r'?1:.1}" value="${from}"><button class="go" id="cf">確定</button>`;
+  const d=()=>{cs[0][k]=+$('#sl').value;$('#rg').innerHTML=rent(cs);$('#sv').textContent=(k=='r'?'蔬菜收益 ':'蔬菜每公里運費 ')+cs[0][k]};d();$('#sl').oninput=d;
+  await new Promise(r=>$('#cf').onclick=()=>{$('#sl').disabled=true;$('#cf').remove();const e=Math.abs(rad()-tar);r(judge(e<.5?2:e<1.200?1:0,2,`你調出的蔬菜圈外緣約 ${rad().toFixed(1)} 公里。${why}`,{q,a}))})};
+ await place(A);
+ await slide('都市人口增加，蔬菜漲價。把蔬菜圈擴大到 9 公里。','拖動滑桿，讓綠色帶的外緣停在 9 公里。','r',90,130,100,9,'收益提高使地租線整條上移、斜率不變，蔬菜圈向外擴張並擠壓小麥圈。','收益約 114');
+ await slide('冷藏車讓蔬菜運費下降。把蔬菜圈擴大到 8 公里。','拖動滑桿，讓綠色帶的外緣停在 8 公里。','t',8.500,13,12,8,'運費下降使地租線變平緩，易腐作物可種得更遠，這正是現代農業圈被打散的原因。','每公里運費約 9');
+ await place([{n:'花卉',r:120,t:15},{n:'稻米',r:70,t:5},{n:'牧草',r:25,t:.5}]);
+ end(['地租＝收益－運費 × 距離，出價最高者取得土地。','漲價使地租線上移，運費下降使地租線變緩，兩者都讓圈層外擴。','河流、多市場與交通革新會使同心圓變形。'])}
+
+/* ---------- 7 人口 ---------- */
+const SG=['高穩定期','早期擴張期','晚期擴張期','低穩定期','減少期'];
+const pyr=a=>`<svg viewBox="0 0 240 150" style="max-height:26vh" aria-label="人口金字塔">${a.map((w,i)=>`<rect x="${118-w}" y="${120-i*14}" width="${w}" height="12" fill="#3d86b8"/><rect x="122" y="${120-i*14}" width="${w}" height="12" fill="#e0705a"/>`).join('')}<text class="tx" x="60" y="147" text-anchor="middle">男</text><text class="tx" x="180" y="147" text-anchor="middle">女</text><text class="tx" x="0" y="130">幼</text><text class="tx" x="0" y="20">老</text></svg>`;
+const DM=[['村裡沒有現代醫療，糧食時常歉收，出生率與死亡率都很高且死亡率波動大。',0,'高出生、高死亡，人口成長緩慢，是傳統農業社會。'],['疫苗與自來水普及，死亡率快速下降，但家家戶戶仍生五、六個孩子。',1,'死亡率先降、出生率仍高，自然增加率迅速擴大。'],['都市化加上家庭計畫推行，出生率明顯下降，人口仍在增加但越來越慢。',2,'出生率跟著下降，與死亡率的差距逐漸縮小。'],['出生率與死亡率都低且接近，人口總數幾乎不變。',3,'低出生、低死亡，人口趨於穩定，並開始高齡化。'],['每年死亡人數超過出生人數，學校陸續整併。',4,'自然增加率為負。臺灣自 2020 年起也進入人口自然減少。'],
+['這座人口金字塔底部寬、向上快速變窄。',1,'擴張型金字塔：幼年人口多、扶幼負擔重，常見於早期擴張期。',[88,72,57,43,31,21,13,6]],['這座人口金字塔底部明顯內縮，中高齡最寬。',4,'縮減型金字塔：幼年少、中老年多，未來扶老負擔沉重。',[30,36,44,55,66,68,56,36]],['這座人口金字塔中下段上下寬度相近，只有高齡部分變窄。',3,'穩定型（鐘型）金字塔：出生與死亡率都低且接近。',[56,57,58,57,55,49,36,18]],['婦女教育與就業提高，生育數減少，勞動年齡人口比重上升，人口紅利浮現。',2,'出生率下降後幼年人口比重減少，而老年人口尚未大增，扶養比下降。']];
+async function gPop(){N(7);
+ const zone=()=>`<svg viewBox="0 0 320 170" aria-label="人口轉型模型">${SG.map((n,i)=>`<g class="z" data-i="${i}" role="button" tabindex="0" aria-label="${n}" style="cursor:pointer"><rect x="${i*64+1}" y="0" width="62" height="168" rx="8" fill="var(--tint)"/><text class="tx" x="${i*64+32}" y="146" text-anchor="middle">${n.slice(0,-3)}</text><text class="tx" x="${i*64+32}" y="161" text-anchor="middle">${n.slice(-3)}</text></g>`).join('')}<g fill="none" stroke-width="4" pointer-events="none"><path d="M4 24Q80 18 128 28C160 40 175 92 205 104 240 112 270 118 316 122" stroke="#3d86b8"/><path d="M4 30Q14 18 24 32T46 28Q64 26 80 60C96 98 130 108 180 110 230 112 270 108 316 98" stroke="#e0705a"/></g><g pointer-events="none"><text class="tx" x="134" y="24">出生率（藍）</text><text class="tx" x="76" y="122">死亡率（紅）</text></g></svg>`;
+ for(const [t,a,why,py] of sh(DM).slice(0,7)){st.innerHTML=`${py?pyr(py):''}<div class="q">${t}</div>${zone()}<div class="sub">在曲線圖上點出最可能的時期。</div>`;
+  await new Promise(r=>{let done=0;const f=b=>{if(done)return;done=1;const i=+b.dataset.i,z=st.querySelectorAll('.z rect');z[a].setAttribute('fill','var(--okbg)');z[a].setAttribute('stroke','var(--ok)');if(i!=a){z[i].setAttribute('fill','var(--nobg)');z[i].setAttribute('stroke','var(--coral)')}r(judge(i==a?1:0,1,why,{q:t,a:SG[a]}))};click('.z',f);st.querySelectorAll('.z').forEach(b=>b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(b)}})})}
+ end(['死亡率先降、出生率後降，兩線差距就是自然增加率。','早期擴張期增加率擴大，晚期擴張期增加率縮小。','扶養比＝（幼年＋老年）÷ 工作年齡人口，偏低時是人口紅利期。'])}
+
+/* ---------- 8 區域 ---------- */
+const RG=[['東南亞',['這裡的宗教地圖很豐富：佛教、伊斯蘭教與天主教各有以其為多數的國家。','有「中南半島」與「南洋群島」兩大部分，火山與地震頻繁的多在島嶼區。','麻六甲海峽是全球海運咽喉，區內十國以上組成 ASEAN。'],'中南半島以佛教為主，印尼、馬來西亞伊斯蘭教為多數，菲律賓以天主教為主。'],
+['南亞',['大部分降雨集中在 6 至 9 月，雨季早晚左右農民收成。','北側山脈由板塊碰撞抬升而成，南側有熔岩構成的高原與黑土。','恆河平原種稻與黃麻，資訊服務業聚落在班加羅爾。'],'西南季風、喜馬拉雅山與德干高原，都是南亞的關鍵字。'],
+['西亞與北非',['傳統上以游牧、綠洲農業與商隊貿易為生。','水資源極度珍貴，坎井與海水淡化廠都很重要。','波斯灣沿岸蘊藏豐富石油，伊斯蘭教發源於此。'],'乾燥氣候、石油與伊斯蘭文化構成此區特色。'],
+['漠南非洲',['多國國界呈直線，切開了原有族群分布，與殖民歷史有關。','氣候大致以赤道為軸南北對稱，薩赫爾地區面臨沙漠化。','東部有大裂谷，經濟常依賴單一礦產或熱帶栽培業出口。'],'殖民遺緒、對稱氣候帶與單一出口經濟是常考重點。'],
+['歐洲',['山脈多東西走向，西風可深入內陸。','北部峽灣密布，南部夏乾冬雨適合橄欖與葡萄。','多數國家加入共同市場，並以申根協定簡化邊境管制。'],'東西走向山脈不阻擋西風，使溫帶海洋性氣候範圍廣大。'],
+['俄羅斯',['國土橫跨十一個時區，人口卻集中在西側。','凍土廣布，許多河流向北注入北極海，春季易生凌汛。','以烏拉山為洲界，有橫貫東西的西伯利亞鐵路。'],'下游在高緯較晚解凍，上游先融冰，因此容易發生凌汛。'],
+['北美洲',['地形大致呈西部高山、中部平原、東部低矮古老山地。','南北走向的山脈使冷暖氣團長驅直入，中部多龍捲風。','擁有大規模機械化農業帶、五大湖工業與矽谷。'],'缺乏東西向山脈阻擋，冷暖空氣容易在中部交會。'],
+['拉丁美洲',['多數居民使用同一語系，並以天主教為主要信仰。','西側有全球最長的陸上山脈，高山城市氣候隨高度垂直變化。','擁有全球最大的熱帶雨林，都市常見首要型都市與貧民窟。'],'安地斯山、亞馬孫雨林與殖民形成的都市問題是重點。'],
+['日本與韓國',['人口高齡化嚴重，天然資源不足，仰賴進口原料。','冬季西北季風經過海面後，在西側沿岸帶來大雪。','太平洋岸有帶狀工業區，另一國由財閥帶動出口工業。'],'加工出口導向與高齡化，是兩國共同課題。'],
+['澳洲與紐西蘭',['礦產與農牧產品大量出口，貿易重心已由歐洲轉向亞洲。','一國大半乾燥、人口集中東南沿海；另一國位於板塊交界，地熱豐富。','大自流盆地的鑽井供應牲畜飲水，東北外海有大堡礁。'],'澳洲古老平坦而乾燥，紐西蘭年輕多山而溼潤。'],
+['中國',['地勢由西向東分三級階梯下降。','秦嶺淮河線大致是稻作與麥作、一月均溫 0°C 的分界。','沿海先行設立經濟特區，形成東西部發展差距。'],'三級階梯、秦嶺淮河線與區域發展差距是核心概念。']];
+async function gSky(){N(6);const nm=RG.map(r=>r[0]);
+ for(const [a,c,why] of sh(RG).slice(0,6)){const o=sh([a,...sh(nm.filter(x=>x!=a)).slice(0,5)]);let k=1,pt=3;
+  st.innerHTML=`<div class="q">熱氣球正飛過哪個區域？</div><div id="cl" class="fb" style="background:var(--tint)"></div><button id="mo" style="justify-self:start"></button><div class="ops s">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div class="sub">每多看一條線索或猜錯一次，少 1 分。</div>`;
+  const d=()=>{$('#cl').innerHTML=c.slice(0,k).map((x,i)=>`<div><b>線索${'一二三'[i]}：</b>${x}</div>`).join('');$('#mo').textContent=`再看一條線索（目前可得 ${pt} 分）`;$('#mo').hidden=k>=3};d();
+  await new Promise(r=>{const fin=()=>{k=3;d();$('#mo').hidden=true;st.querySelectorAll('.ops button').forEach((b,i)=>{b.disabled=true;if(o[i]==a)b.classList.add('ok')});r(judge(pt,3,why,pt?null:{q:c.join(' '),a}))};
+   $('#mo').onclick=()=>{k++;pt--;d()};
+   click('.ops button',b=>{if(o[b.dataset.i]==a)fin();else{b.disabled=true;b.classList.add('no');pt--;if(k<3)k++;if(pt<=0){pt=0;fin()}else d()}})})}
+ end(['先抓自然關鍵字：山脈走向、季風、乾燥或凍土。','再抓人文關鍵字：宗教、殖民歷史、產業。','山脈走向會影響氣候：歐洲東西走向，北美南北走向。'])}
+
+/* ---------- 大考題型繪圖工具 ---------- */
+const TOPO=(x,y)=>60+500*Math.exp(-1.05*Math.hypot((x-95)/46,(y-85)/42))+330*g2(x,y,220,80,36,36)+120*g2(x,y,95,170,18,34)+170*g2(x,y,222,160,18,40);
+const TP={甲:[95,160],乙:[272,84],丙:[161,83],丁:[160,166]};
+const iso=(f,w,h,a,b,st0,ix)=>{let o='';const c=5;for(let L=a;L<=b;L+=st0){let d='';for(let x=0;x<w;x+=c)for(let y=0;y<h;y+=c){const v=[f(x,y),f(x+c,y),f(x+c,y+c),f(x,y+c)],q=[[x,y],[x+c,y],[x+c,y+c],[x,y+c]],p=[];for(let k=0;k<4;k++){const j=(k+1)%4;if((v[k]<L)!=(v[j]<L)){const t=(L-v[k])/(v[j]-v[k]);p.push((q[k][0]+(q[j][0]-q[k][0])*t).toFixed(1)+' '+(q[k][1]+(q[j][1]-q[k][1])*t).toFixed(1))}}for(let k=0;k+1<p.length;k+=2)d+=`M${p[k]}L${p[k+1]}`}o+=`<path d="${d}" fill="none" stroke="#8a4f1d" stroke-width="${L%ix?1:2.200}"/>`}return o};
+/* 小尺寸氣候圖：四圖並排時字仍清楚 */
+const climoS=(T,R)=>{const y=t=>116-(t+10)/50*100,m=Math.max(...R)>300?360:240,X=i=>27+i*9.600;return `<svg viewBox="0 0 170 136">${[0,20,40].map(t=>`<path d="M22 ${y(t)}H140" stroke="var(--line)"/><text class="tx" x="19" y="${y(t)+4}" text-anchor="end" style="font-size:12px">${t}</text>`).join('')}${[0,.5,1].map(k=>`<text class="tx" x="143" y="${120-k*100}" style="font-size:12px">${m*k}</text>`).join('')}${R.map((v,i)=>`<rect x="${X(i)-3.500}" y="${116-v/m*100}" width="7" height="${v/m*100}" fill="#3d9ed1"/>`).join('')}<path d="M${T.map((t,i)=>X(i)+' '+y(t).toFixed(1)).join('L')}" fill="none" stroke="var(--coral)" stroke-width="2.500"/>${[1,4,7,10].map(k=>`<text class="tx" x="${X(k-1)}" y="131" text-anchor="middle" style="font-size:12px">${k}</text>`).join('')}</svg>`};
+const F={
+ table:(c,h,r)=>`<figure><figcaption>${c}</figcaption><table class="dt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((y,i)=>i?`<td>${y}</td>`:`<td><b>${y}</b></td>`).join('')}</tr>`).join('')}</tbody></table></figure>`,
+ climo4:l=>`<figure><figcaption>圖1　折線為月均溫（°C），長條為月雨量（毫米）</figcaption><div class="g4">${l.map((n,i)=>{const c=CL.find(x=>x[1]==n);return `<div><b>${'甲乙丙丁'[i]}</b>${climoS(c[2],c[3])}</div>`}).join('')}</div></figure>`,
+ pyr4:l=>`<figure><figcaption>圖1　四國人口金字塔</figcaption><div class="g4">${l.map((a,i)=>`<div><b>${'甲乙丙丁'[i]}</b>${pyr(a)}</div>`).join('')}</div></figure>`,
+ pts:(l,w)=>l.map(p=>{const k=w/24,n=p[0].length>1;return `<circle cx="${p[1]}" cy="${-p[2]}" r="${n?k*.35:k*.62}" fill="#c93f2b" stroke="#fff" stroke-width="${k*.12}"/><text x="${p[1]}" y="${-p[2]+(n?-k*.7:k*.3)}" text-anchor="middle" fill="${n?'#14333c':'#fff'}" ${n?`stroke="#fff" stroke-width="${k*.2}" paint-order="stroke"`:''} style="font:700 ${k*.85}px 'Noto Sans TC',sans-serif">${p[0]}</text>`}).join(''),
+ world:(x,y,w,i,h)=>`<figure><figcaption>圖1</figcaption>${world(x,y,w,i,h)}</figure>`,
+ line:(c,u,xs,se,mx)=>{const X=i=>40+i*22.500,Y=v=>160-v/mx*140;return `<figure><figcaption>${c}（單位：${u}，橫軸為月份）</figcaption><svg viewBox="0 0 310 200">${[0,1,2,3].map(k=>`<path d="M36 ${Y(mx*k/3)}H296" stroke="var(--line)"/><text class="tx" x="31" y="${Y(mx*k/3)+4}" text-anchor="end">${mx*k/3}</text>`).join('')}${se.map((s,k)=>`<path d="M${s[2].map((v,i)=>X(i)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${s[1]}" stroke-width="3" ${k?'stroke-dasharray="7 4"':''}/><path d="M${60+k*110} 192h22" stroke="${s[1]}" stroke-width="4" ${k?'stroke-dasharray="7 4"':''}/><text class="tx" x="${86+k*110}" y="196">${s[0]}</text>`).join('')}${xs.map((x,i)=>`<text class="tx" x="${X(i)}" y="176" text-anchor="middle">${x}</text>`).join('')}</svg></figure>`},
+ flow:(c,l)=>`<figure><figcaption>${c}</figcaption><div class="fl">${l.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('<i></i>')}</div></figure>`,
+ topo:()=>{const lb=(L,x,y,a)=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);let k=0;while(TOPO(x+c*k,y+n*k)>L&&k<300)k+=.25;return `<text x="${x+c*k}" y="${y+n*k+4}" text-anchor="middle" fill="#6b3510" stroke="#eef0cf" stroke-width="4" paint-order="stroke" style="font:700 11.500px 'Noto Sans TC',sans-serif">${L}</text>`};
+  return `<figure><figcaption>圖1　數字為海拔高度（公尺），主峰 △ 高 566 公尺，上方為北</figcaption><svg viewBox="0 0 320 240"><rect width="320" height="240" rx="10" fill="#eef0cf"/>${iso(TOPO,320,240,100,550,50,250)}${[[400,95,85,90],[250,95,88,-135],[250,220,80,-60],[100,95,150,160],[350,220,80,90],[100,222,150,30]].map(a=>lb(...a)).join('')}<path d="M95 80l7 12H88Z" fill="#6b3510"/>${Object.entries(TP).map(([n,p])=>`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#fff" stroke="#14333c" stroke-width="2"/><text x="${p[0]}" y="${p[1]+4.500}" text-anchor="middle" fill="#14333c" style="font:700 13px 'Noto Sans TC',sans-serif">${n}</text>`).join('')}</svg></figure>`},
+ river:()=>`<figure><figcaption>圖1　水系略圖，上方為北</figcaption><svg viewBox="0 0 320 230"><defs><marker id="rv" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.500" markerHeight="3.500" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#1f6fd0"/></marker></defs><rect width="320" height="230" rx="10" fill="#e9edc8"/><path d="M70 122 62 230H132L118 122Q94 104 70 122Z" fill="#cfd6a2"/><g fill="none" stroke="#1f6fd0" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14Q74 34 88 60M136 12Q112 36 90 58" stroke-width="4"/><path d="M89 58Q92 84 104 98" stroke-width="7"/><path d="M104 98Q150 100 190 118T262 150" stroke-width="8" marker-end="url(#rv)"/><path d="M262 150 304 172" stroke-width="9"/><path d="M98 140Q88 164 100 186" stroke-width="2.500" marker-end="url(#rv)"/><path d="M100 186 94 226" stroke-width="2.500"/></g><g fill="#a5281a">${[[84,122],[96,118],[106,123],[92,129],[103,131]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.500"/>`).join('')}</g><text x="118" y="135" fill="#a5281a" style="font:13px 'Noto Sans TC',sans-serif">古河床礫石</text>${[['甲',60,72],['乙',126,82],['丙',128,190],['丁',214,96]].map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="11" fill="#fff" stroke="#14333c" stroke-width="2"/><text x="${p[1]}" y="${p[2]+4.500}" text-anchor="middle" fill="#14333c" style="font:700 13px 'Noto Sans TC',sans-serif">${p[0]}</text>`).join('')}</svg></figure>`,
+ coast:()=>`<figure><figcaption>圖1　海岸線變化略圖，上方為北</figcaption><svg viewBox="0 0 320 210"><rect width="320" height="210" rx="10" fill="#8fcad3"/><path d="M0 0H320V92Q260 84 214 66 182 58 172 92V96H158V140Q100 116 0 104Z" fill="#ecd9a0"/><path d="M0 102H320" stroke="#14333c" stroke-width="2.500" stroke-dasharray="7 5"/><path d="M0 104Q100 116 158 140M172 94Q182 58 214 66 260 84 320 92" fill="none" stroke="#a5281a" stroke-width="3"/><path d="M158 60h14v112h-14Z" fill="#5b6670"/><g fill="#14333c" style="font:700 13px 'Noto Sans TC',sans-serif"><text x="180" y="168">突堤</text><text x="10" y="30">陸地</text><text x="10" y="196">海洋</text><text x="60" y="80">甲側</text><text x="232" y="56">乙側</text></g><g style="font:13px 'Noto Sans TC',sans-serif" fill="#14333c"><path d="M196 188h24" stroke="#14333c" stroke-width="2.500" stroke-dasharray="7 5"/><text x="225" y="192">1990 年</text><path d="M196 204h24" stroke="#a5281a" stroke-width="3"/><text x="225" y="207">2020 年</text></g></svg></figure>`};
+/* ---------- 9 無人機站：疊圖選址 ---------- */
+const MS=[{n:'避難收容所',c:['緩坡','距河川超過 200 公尺','距道路 200 公尺以內'],f:c=>[!c.s,c.r>200,c.d<=200],w:'先用環域排除河川 200 公尺內的範圍，再疊合緩坡與道路環域，剩下的交集就是合適地點。',a:'緩坡、河川環域外、道路環域內的交集'},
+{n:'太陽光電場',c:['緩坡','不占用農地','距道路 300 公尺以內'],f:c=>[!c.s,c.l!='農',c.d<=300],w:'光電場需避免與農爭地，也要考量施工道路與坡地安全。條件越多，疊圖後可用範圍越小。',a:'緩坡、非農地、道路環域內的交集'},
+{n:'土石流監測站',c:['陡坡','裸露地','距河川 150 公尺以內'],f:c=>[c.s,c.l=='裸',c.r<=150],w:'陡坡提供動能、裸露地提供鬆散土石、河道匯集水流，三者重疊處風險最高，應優先監測。',a:'陡坡、裸露地、河川環域內的交集'}];
+function grid(m){for(;;){let x=2+(Math.random()*4|0),y=3+(Math.random()*3|0);const rv=[],rd=[],C=[],b=[0,0,0].map(()=>[Math.random()*8,Math.random()*8]);
+ for(let j=0;j<8;j++){rv.push([x,j]);x=Math.max(0,Math.min(7,x+(Math.random()*3|0)-1))}
+ for(let i=0;i<8;i++){rd.push([i,y]);y=Math.max(2,Math.min(7,y+(Math.random()*3|0)-1))}
+ const D=(i,j,s)=>Math.min(...s.map(p=>Math.hypot(p[0]-i,p[1]-j)))*100,h=2+Math.random()*1.500,q=Math.random()*6;
+ for(let j=0;j<8;j++)for(let i=0;i<8;i++){const n=b.map(p=>Math.hypot(p[0]-i,p[1]-j));C.push({i,j,s:j<h+1.400*Math.sin(i*.9+q),r:D(i,j,rv),d:D(i,j,rd),l:n[0]<2.300?'裸':n[1]<3?'農':'林'})}
+ const k=C.filter(c=>m.f(c).every(Boolean)).length;if(k>=2&&k<=12)return {rv,rd,C}}}
+async function gGis(){N(3);
+ for(const m of MS){const {rv,rd,C}=grid(m),on={},T=[['s','坡度'],['l','土地利用'],['v','河川'],['d','道路'],['bv','河川環域'],['bd','道路環域']],pt=s=>s.map(p=>p.map(v=>v*40+20)).join('L');let B=100,dn=0,hit=null;
+  st.innerHTML=`<div class="q">找出適合設「${m.n}」的一格</div><div class="sub">條件：${m.c.join('、')}。每格 100 公尺，距離以格子中心計算。</div><svg id="gm" viewBox="0 0 320 320" aria-label="GIS 圖層"></svg><div class="tg">${T.map(t=>`<button data-k="${t[0]}" aria-pressed="false">${t[1]}</button>`).join('')}</div><label for="sl">環域距離 <b id="bv"></b> 公尺</label><input type="range" id="sl" min="50" max="400" step="50" value="100"><div class="sub">深色格是陡坡，藍底是河川環域，紅框是道路環域。開啟圖層比對後，點選符合全部條件的格子。</div>`;
+  const dr=()=>{$('#bv').textContent=B;$('#gm').innerHTML=C.map((c,k)=>`<g data-c="${k}" style="cursor:pointer"><rect x="${c.i*40}" y="${c.j*40}" width="40" height="40" fill="${on.s?(c.s?'#c58448':'#f2e4ae'):'#e6eddc'}" stroke="#14333c" stroke-opacity=".25"/>${on.bv&&c.r<=B?`<rect x="${c.i*40}" y="${c.j*40}" width="40" height="40" fill="#2a7fd0" opacity=".38"/>`:''}${on.bd&&c.d<=B?`<rect x="${c.i*40+4}" y="${c.j*40+4}" width="32" height="32" fill="none" stroke="#a5281a" stroke-width="3"/>`:''}${on.l?`<text x="${c.i*40+20}" y="${c.j*40+25}" text-anchor="middle" fill="${{農:'#1d6b2f',林:'#4b5b50',裸:'#a5281a'}[c.l]}" style="font:700 15px 'Noto Sans TC',sans-serif">${c.l}</text>`:''}${dn&&m.f(c).every(Boolean)?`<rect x="${c.i*40+2}" y="${c.j*40+2}" width="36" height="36" fill="#36c878" fill-opacity=".45" stroke="#0d6b38" stroke-width="3"/>`:''}${hit==k?`<circle cx="${c.i*40+20}" cy="${c.j*40+20}" r="12" fill="none" stroke="#14333c" stroke-width="4"/>`:''}</g>`).join('')+(on.v?`<path d="M${pt(rv)}" fill="none" stroke="#1f6fd0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>`:'')+(on.d?`<path d="M${pt(rd)}" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-dasharray="9 4" pointer-events="none"/>`:'')};dr();
+  click('.tg button',b=>{const k=b.dataset.k;on[k]=!on[k];b.setAttribute('aria-pressed',!!on[k]);dr()});$('#sl').oninput=e=>{B=+e.target.value;dr()};
+  await new Promise(r=>$('#gm').onclick=e=>{const g=e.target.closest('[data-c]');if(!g||dn)return;dn=1;hit=+g.dataset.c;const v=m.f(C[hit]),k=v.filter(Boolean).length;T.forEach(t=>on[t[0]]=t[0][0]!='b');dr();
+   r(judge(k==3?2:k==2?1:0,2,(k<3?`你選的格子不符合：${m.c.filter((_,i)=>!v[i]).join('、')}。綠色格子才同時符合。`:'')+m.w,{q:m.n+'選址，應如何疊圖？',a:m.a}))})}
+ end(['環域分析處理「距離多遠」，疊圖分析處理「同時符合」。','GIS 選址流程：訂條件 → 做環域 → 疊圖 → 檢查結果。','路網分析算實際道路，視域分析看得到的範圍，內插法推估未知點。'])}
+/* ---------- 10 地名老街 ---------- */
+const PN=[['坑','深坑、大坑',72,84,'河谷','「坑」多指河谷或溪溝，聚落沿谷地分布。'],['崁','崁頂、崁腳',214,112,'陡崖','「崁」指階地或台地邊緣的陡崖，崖上稱崁頂、崖下稱崁腳。'],['頂','頂厝、頂埔',264,72,'崖上高處','「頂」表示地勢較高或較上游，與「下」相對。'],['埔','大埔、草埔',104,136,'平坦草地','「埔」是平坦、尚未水田化的荒埔或草地。'],['湳','湳仔、草湳',240,154,'低溼地','「湳」指土質鬆軟、排水不良的低溼泥地。'],['崙','崙背、二崙',84,190,'小丘','「崙」是隆起的小丘，沿海多為沙丘，內陸則可能是丘陵。'],['澳','蘇澳、南方澳',286,206,'可泊船海灣','「澳」指海岸凹入、可停泊船隻的灣澳，常見於岬灣海岸。'],['汕','網仔寮汕、頂頭額汕',120,246,'外海沙洲','「汕」指海岸外側的沙洲，內側常有潟湖。']];
+const scene=(mk='')=>`<svg viewBox="0 0 340 270" aria-label="臺灣地景示意圖"><rect width="340" height="270" rx="14" fill="#bfe6ea"/><path d="M0 62Q22 20 48 40L74 78 98 34Q122 8 150 52L176 84H0Z" fill="#5d9a72"/><path d="M98 34Q122 8 150 52L176 84H140Q128 50 98 34Z" fill="#3f7a58"/><path d="M0 62 74 78 176 82H340V214H0Z" fill="#b8d98a"/><path d="M74 78Q80 104 160 108 214 176 206 214" fill="none" stroke="#2a93c8" stroke-width="6"/><path d="M190 60Q262 44 340 56V98L196 104Z" fill="#cfe59a"/><path d="M196 104 340 98V120L200 126Z" fill="#b5713d"/><path d="M212 104v20M236 103v19M262 102v18M290 101v18M316 100v18" stroke="#8a4f24" stroke-width="3"/><ellipse cx="250" cy="152" rx="54" ry="17" fill="#7fb7a0"/><path d="M212 150h22M244 158h26M266 146h22M226 160h12" stroke="#2f7f8f" stroke-width="3"/><path d="M22 198Q50 164 80 184 108 160 146 198Z" fill="#efcf7c"/><path d="M80 184Q108 160 146 198H112Q104 182 80 184Z" fill="#d3aa50"/><path d="M0 208Q90 196 200 212L244 200 262 188 274 196 270 214Q288 224 304 212L306 190 340 178V270H0Z" fill="#2a93a8"/><path d="M244 200 262 188 274 196 270 214 256 212ZM304 212 306 190 340 178V200L318 214Z" fill="#7d8a72"/><path d="M50 246Q110 230 196 248 120 260 50 246Z" fill="#f3dc98"/><path d="M280 216h16l-4 6h-8Z" fill="#c93f2b"/><g fill="#6fae55"><circle cx="60" cy="130" r="3"/><circle cx="78" cy="146" r="3"/><circle cx="132" cy="132" r="3"/><circle cx="148" cy="148" r="3"/></g>${mk}</svg>`;
+async function gUrb(){N(6);
+ for(const [z,eg,,,tn,why] of sh(PN).slice(0,6)){st.innerHTML=scene(PN.map(p=>{const w=p[4].length*13+12;return `<g class="z" data-z="${p[0]}" role="button" tabindex="0" aria-label="${p[4]}" style="cursor:pointer"><rect x="${p[2]-w/2-4}" y="${p[3]-18}" width="${w+8}" height="36" fill="transparent"/><rect class="b" x="${p[2]-w/2}" y="${p[3]-11}" width="${w}" height="21" rx="10" fill="#fffdf6" stroke="#14333c" stroke-width="1.500"/><text x="${p[2]}" y="${p[3]+4.500}" text-anchor="middle" fill="#14333c" style="font:13px 'Noto Sans TC',sans-serif">${p[4]}</text></g>`}).join(''))+`<div class="card" style="padding:14px"><span class="t">${z}</span><small>${eg}</small></div><div class="q">這個字最可能描述圖中哪一處？</div>`;
+  await new Promise(r=>{let d=0;const f=b=>{if(d)return;d=1;const v=b.dataset.z,R=k=>st.querySelector(`[data-z=${k}] .b`);R(z).setAttribute('fill','#8fe0ae');if(v!=z)R(v).setAttribute('fill','#ff9c86');r(judge(v==z?1:0,1,why,{q:`地名「${z}」（${eg}）代表什麼？`,a:tn}))};click('.z',f);st.querySelectorAll('.z').forEach(b=>b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(b)}})})}
+ end(['地名是線索，要搭配等高線或影像驗證。','假性都市化看「就業跟不上人口」，首要型都市看「第一大遠超第二大」。','區位擴散：原地仍在；空間移轉：原地消失。'])}
+/* ---------- 11 航海指揮部 ---------- */
+const SP=[['荷莫茲海峽',56.4,26.5,'連接波斯灣與阿曼灣，是中東石油與液化天然氣外運的咽喉。'],['曼德海峽',43.3,12.6,'連接紅海與亞丁灣，前往蘇伊士運河必經。'],['蘇伊士運河',32.4,30.6,'連接地中海與紅海，大幅縮短歐亞航程，沒有船閘。'],['麻六甲海峽',100.8,3,'位於馬來半島與蘇門答臘之間，連接印度洋與南海。'],['直布羅陀海峽',-5.6,36,'連接大西洋與地中海，隔開西班牙與摩洛哥。'],['土耳其海峽（博斯普魯斯）',29,41.1,'連接黑海與馬爾馬拉海，是黑海穀物出口必經。'],['巴拿馬運河',-79.7,9.1,'連接太平洋與大西洋（加勒比海），以船閘升降船隻。'],['好望角',18.5,-34.4,'蘇伊士航線受阻時，貨輪常繞行此處。'],['白令海峽',-169,65.8,'隔開亞洲與北美洲，是北極航道的太平洋端門戶。'],['臺灣海峽',119.5,24.5,'連接東海與南海，也是臺灣離岸風場所在。'],['巴士海峽',121.3,21.3,'位於臺灣與菲律賓之間，連接太平洋與南海。'],['英吉利海峽（多佛一帶）',1.4,51,'隔開英國與法國，連接北海與大西洋。'],['麥哲倫海峽',-71,-53.5,'位於南美洲南端，巴拿馬運河開通前的重要航道。']];
+async function gNav(){N(5);
+ for(const [n,lo,la,why] of [...sh(SP.slice(0,8)).slice(0,3),...sh(SP.slice(8)).slice(0,2)]){const w=72,cx=lo+(Math.random()-.5)*30,cy=Math.max(-52,Math.min(66,la+(Math.random()-.5)*18)),h=w*.7;let X=[cx,-cy],d=0;
+  st.innerHTML=`<div class="q">把船開到：${n}</div>${world(cx,cy,w,'<g id="tg"></g><g id="bt"><circle r="3" fill="#c93f2b" fill-opacity=".25"/><path d="M-1.800-.5H1.800L1.200.8H-1.200ZM-.2-.7V-2.600L1.300-.7Z" fill="#c93f2b" stroke="#fff" stroke-width=".25"/></g>',h,'id="wm" tabindex="0"')}<div class="sub">點地圖移動紅船，也可以用方向鍵微調。越接近分數越高，滿分 3 分。</div><button class="go" id="cf">就是這裡</button>`;
+  const sv=$('#wm'),x0=cx-w/2,y0=-cy-h/2,dr=()=>$('#bt').setAttribute('transform',`translate(${X})`);dr();sv.style.cursor='crosshair';
+  sv.onclick=e=>{if(d)return;const b=sv.getBoundingClientRect(),k=Math.min(b.width/w,b.height/h);X=[x0+(e.clientX-b.left-(b.width-w*k)/2)/k,y0+(e.clientY-b.top-(b.height-h*k)/2)/k];dr()};
+  sv.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&!d){e.preventDefault();X=[X[0]+m[0],X[1]+m[1]];dr()}};
+  await new Promise(r=>$('#cf').onclick=()=>{d=1;$('#cf').remove();const ds=Math.hypot((X[0]-lo)*Math.cos(la*Math.PI/180),X[1]+la),s=ds<=3?3:ds<=6?2:ds<=11?1:0;$('#tg').innerHTML=`<circle cx="${lo}" cy="${-la}" r="3" fill="none" stroke="#ffd45c" stroke-width="1"/><circle cx="${lo}" cy="${-la}" r=".7" fill="#ffd45c"/>`;
+   r(judge(s,3,`你的船距離目標約 ${Math.round(ds*111/10)*10} 公里，黃圈是正確位置。${why}`,{q:n+'在哪裡？',a:`約 ${Math.abs(Math.round(la))}°${la>0?'N':'S'}、${Math.abs(Math.round(lo))}°${lo>0?'E':'W'}`}))})}
+ end(['荷莫茲管能源，曼德與蘇伊士管歐亞，麻六甲管東亞。','紅海受阻就繞好望角，航程、運費與碳排都上升。','巴拿馬有船閘、怕乾旱；蘇伊士沒有船閘。'])}
+/* ---------- 12 時事瞭望臺 ---------- */
+async function gNews(){N(6);const g=G;for(const c of sh(CASES).slice(0,3))for(const q of c.q){await choice(q);if(G!=g)return}
+ end(['時事題考的是概念：先問「在哪裡、為什麼在那裡」。','災害風險＝危害 × 暴露 × 脆弱度。','減緩是減少排放，調適是降低衝擊，兩者不要混淆。'])}
+/* ---------- 13 燈塔 ---------- */
+async function gTower(){G.n=10;hud();const g=G;for(const c of groups(10)){const s=G.s;await choice({...c,fig:`<svg viewBox="0 0 320 110" style="max-height:11vh" aria-label="燈塔亮度"><rect width="320" height="110" rx="14" fill="#12323f"/><path d="M160 34 0 0V88ZM160 34 320 0V88Z" fill="#ffe27a" opacity="${s*.09}"/><path d="M142 110 150 46H170L178 110Z" fill="#fff"/><path d="M147 72 145 90H175L173 72Z" fill="#c93f2b"/><path d="M151 24H169V46H151Z" fill="${s?'#ffe27a':'#6c8088'}"/><path d="M146 25 160 12 174 25Z" fill="#c93f2b"/></svg>`+c.fig()});if(G!=g)return}
+ end(['遇到情境題，先圈出「地點、現象、原因」三個線索。','再判斷它考的是哪個概念，例如區位、尺度或人地互動。','選項若因果顛倒，先刪掉再比較剩下的。'])}
+/* ---------- 訓練營 ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const acc=u=>{const v=S.u[u];return v&&v[1]?v[0]/v[1]:null};
+const bars=()=>Object.keys(UN).map(u=>{const a=acc(u);return `<div class="hb"><span>${UN[u]}</span><div class="bar"><i style="width:${a==null?0:a*100}%"></i></div><span>${a==null?'未練':Math.round(a*100)+'%'}</span></div>`}).join('');
+async function gTrain(c){const g=G;let l;
+ if(c.k=='day'){const z=(a,b)=>hash(today()+a)<hash(today()+b)?-1:1,e=EXAM.map((_,i)=>i).sort((a,b)=>z('x'+a,'x'+b)),v=[];for(const i of e){const y=BANK.filter(b=>b.x===i);if(v.length+y.length<=8)v.push(...y);if(v.length>=7)break}l=[...v,...BANK.filter(b=>!b.cs).sort((a,b)=>z(a.id,b.id)).slice(0,10-v.length)]}
+ else if(c.k=='unit'){const v=[...group(c.u)];if(v.length)v.push(...group(c.u,[v[0].x]));v.forEach(b=>G.used.add(b.id));l=[...v,...pick(10-v.length,b=>b.u==c.u&&b.x==null)]}
+ else{const W=u=>{const a=acc(u);return a==null?.6:a},wr=pick(6,b=>S.q[b.id]===0);wr.forEach(b=>G.used.add(b.id));const us=Object.keys(UN).sort((a,b)=>W(a)-W(b)).slice(0,4);l=[...wr,...pick(10-wr.length,b=>us.includes(b.u))]}
+ G.n=l.length;hud();for(const q of l){await choice(q);if(G!=g)return}
+ if(c.k=='day'&&S.day.d!=today()){const y=new Date;y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.day={d:today(),n:S.day.d==ys?S.day.n+1:1}}save();beep(523,659,784);report(c.n||'題庫練習',G.s,G.m,null,G.w);
+ st.innerHTML=`<div class="end"><h3>答對 ${G.s}／${G.m}</h3><p>${c.k=='day'?`每日十題連續 ${S.day.n} 天`:G.w.length?`${G.w.length} 題留在錯題本，之後會優先出現`:'全部答對，這些題目會隔久一點再出現'}</p></div><h3>各單元答對率</h3><div>${bars()}</div><div class="ops"><button class="go" id="again">再練一回</button><button id="back">回島上</button></div>`;$('#again').onclick=()=>start('train',c.k=='day'?{k:'weak',n:'弱點特訓'}:c);$('#back').onclick=quit;$('#play').scrollTop=0}
+/* 計時模擬：作答時不給解析，交卷後一次檢討 */
+function gExam(){const l=groups(20).map(c=>({c,o:c.keep?c.o:sh(c.o),v:null}));
+ let i=0,left=35*60;G.n=20;const g=G;
+ const tm=()=>{$('#pS').textContent=`${left/60|0}:${String(left%60).padStart(2,'0')}`};
+ const dr=()=>{const x=l[i];$('#pB').style.width=l.filter(y=>y.v!=null).length/20*100+'%';st.innerHTML=`<div class="sub">第 ${i+1} 題，共 20 題・${UN[x.c.u]}</div>${x.c.fig()}<div class="q">${x.c.q}</div><div class="ops">${x.o.map((t,k)=>`<button data-i="${k}" class="${x.v==t?'pk':''}">${t}</button>`).join('')}</div><div class="ops s"><button id="pv">上一題</button><button id="nx">${i<19?'下一題':'回第 1 題'}</button></div><div class="tg">${l.map((y,k)=>`<button data-j="${k}" aria-pressed="${y.v!=null}" aria-label="第 ${k+1} 題" style="${k==i?'outline:3px solid #f0a81c':''};width:44px;padding:4px">${k+1}</button>`).join('')}</div><button class="go" id="sb">交卷（已作答 ${l.filter(y=>y.v!=null).length} 題）</button>`;
+  click('[data-i]',b=>{x.v=x.o[b.dataset.i];if(i<19)i++;dr()});click('[data-j]',b=>{i=+b.dataset.j;dr()});$('#pv').onclick=()=>{i=(i+19)%20;dr()};$('#nx').onclick=()=>{i=(i+1)%20;dr()};$('#sb').onclick=fin};
+ const fin=()=>{clearInterval(tick);let s=0;l.forEach(x=>{const ok=x.v==x.c.a;s+=ok;stat(x.c.u,ok?1:0,1);mark(x.c,ok)});save();const wr=l.filter(x=>x.v!=x.c.a);report('計時模擬 20 題',s,20,null,wr.map(x=>({u:x.c.u,x:x.c.x,q:x.c.q,a:x.c.a,mine:x.v||'未作答'})));$('#pS').textContent=`${s}／20`;$('#pB').style.width='100%';
+  st.innerHTML=`<div class="end"><h3>答對 ${s}／20</h3><p>用時 ${(2100-left)/60|0} 分 ${(2100-left)%60} 秒</p></div><h3>需要檢討的 ${wr.length} 題</h3><div>${wr.map(x=>`<div class="note"><details><summary>看題文與圖表</summary>${x.c.fig()}</details><b>${x.c.q}</b><div>你的答案：${x.v||'未作答'}</div><div class="a">正解：${x.c.a}</div><div>${x.c.why}</div></div>`).join('')||'<p>全部答對，太強了。</p>'}</div><div class="ops"><button class="go" id="again">換一份再考</button><button id="back">回島上</button></div>`;$('#again').onclick=()=>start('exam',G.arg);$('#back').onclick=quit;$('#play').scrollTop=0};
+ dr();tm();const end=Date.now()+left*1000;tick=setInterval(()=>{if(G!=g)return;left=Math.max(0,Math.round((end-Date.now())/1000));tm();if(!left)fin()},500)}
+/* 手寫題：關鍵詞比對只是提示，最後由學生對照範例自評 */
+async function gWrite(){const l=[...sh(MIX).slice(0,2).map(m=>({...m,a:m.m,ck:m.a})),sh(WRITE)[0]],g=G;G.n=3;hud();
+ for(const w of l){st.innerHTML=`<div class="sub">${UN[w.u]}・${w.ck?'混合題：勾選＋說明，':''}說明 ${w.n} 字以內</div>${w.f?w.f(F):''}<div class="q">${w.q}</div>${w.ck?`<div class="ops s">${w.o.map(x=>`<button data-o="${x}">${x}</button>`).join('')}</div>`:''}<textarea id="wt" aria-label="作答區"></textarea><div class="sub" id="wc">0 字</div><button class="go" id="cf">對答案</button>`;
+  const t=$('#wt'),len=()=>t.value.replace(/\s/g,'').length;let ch='';click('[data-o]',b=>{if(t.disabled)return;ch=b.dataset.o;st.querySelectorAll('[data-o]').forEach(k=>k.classList.toggle('pk',k==b))});t.oninput=()=>{const n=len();$('#wc').textContent=`${n} 字${n>w.n?`，超出 ${n-w.n} 字`:''}`};
+  await new Promise(r=>$('#cf').onclick=()=>{t.disabled=true;$('#cf').remove();const h=w.k.map(k=>k.some(x=>t.value.includes(x)));
+   st.insertAdjacentHTML('beforeend',`<div class="fb${w.ck&&ch!=w.ck?' no':''}">${w.ck?`<div class="t">勾選：${ch==w.ck?'正確':`應為「${w.ck}」`}</div><div>大考混合題若勾選錯誤，說明通常也難以得分。</div>`:''}<div class="t">寫到 ${h.filter(Boolean).length}／${w.k.length} 個得分概念</div>${len()>w.n?'<div>已超過字數限制，試著刪掉重複的說明。</div>':''}<div>${w.k.map((k,i)=>`${h[i]?'已寫到':'可補上'}：${k.slice(0,3).join('／')}`).join('<br>')}</div><div><b>參考答案</b><br>${w.a}</div><div class="sub">系統只比對關鍵詞，不判斷因果是否正確。請對照參考答案自己評分。</div></div><div class="q">你給自己幾分？</div><div class="ops s">${['因果完整','部分正確','需要重寫'].map((x,i)=>`<button data-s="${2-i}">${x}</button>`).join('')}</div>`);
+   click('[data-s]',b=>{const s=+b.dataset.s;G.wr.push({q:w.q,pick:ch,key:w.ck||'',ans:t.value,hit:h.filter(Boolean).length+'／'+w.k.length,self:['需要重寫','部分正確','因果完整'][s]});G.s+=s;G.m+=2;G.i++;stat(w.u,s,2);save();hud();r()})});if(G!=g)return}
+ report('混合題與手寫題',G.s,G.m,null,[],G.wr);st.innerHTML=`<div class="end"><h3>自評 ${G.s}／${G.m} 分</h3><p>手寫題公式：判斷結果＋圖文證據＋地理原因。</p></div><div class="ops"><button class="go" id="again">再寫三題</button><button id="back">回島上</button></div>`;$('#again').onclick=()=>start('write',G.arg);$('#back').onclick=quit}
+const RUN={map:gMap,gis:gGis,land:gLand,clim:gClim,sea:gSea,fact:gFact,farm:gFarm,pop:gPop,urb:gUrb,sky:gSky,nav:gNav,news:gNews,tower:gTower,train:gTrain,exam:gExam,write:gWrite};
+
+/* ---------- 筆記與護照 ---------- */
+const show=(t,h)=>{last=document.activeElement;$('#kT').textContent=t;$('#kB').innerHTML=h;$('#book').hidden=false;$('#home').inert=true;$('#kX').focus()};
+const shut=()=>{$('#book').hidden=true;$('#home').inert=false;draw();wake();last&&last.focus({preventScroll:true})};$('#kX').onclick=shut;
+const go=(id,a)=>{$('#book').hidden=true;start(id,a)};
+$('#bCamp').onclick=()=>{const w=BANK.filter(b=>S.q[b.id]===0).length,dn=S.day.d==today();
+ show('訓練營',`<button class="act" data-t="day">每日十題<span>${dn?`今天已完成，連續 ${S.day.n} 天`:'全班同一天題目相同，可以比分數'}</span></button><button class="act" data-t="weak">弱點特訓<span>${w?`目前有 ${w} 題答錯待複習，`:''}優先出錯題與答對率最低的單元</span></button><button class="act" data-t="exam">計時模擬 20 題<span>35 分鐘，全部為大考題型題組，交卷後一次檢討</span></button><button class="act" data-t="write">混合題與手寫題<span>仿大考混合題：看圖勾選，再限字說明理由</span></button><h3>單元加強</h3><p>選一個單元，最多連做十題。</p><div class="tg">${Object.keys(UN).map(u=>`<button data-u="${u}">${UN[u]}</button>`).join('')}</div>`);
+ const N={day:'每日十題',weak:'弱點特訓',exam:'計時模擬',write:'混合題與手寫題'};
+ $('#kB').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;go(t=='day'||t=='weak'?'train':t,{k:t,n:N[t]})});
+ $('#kB').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go('train',{k:'unit',u:b.dataset.u,n:UN[b.dataset.u]}))};
+$('#bIntel').onclick=()=>{const L=(u,t)=>`<a href="${u}">${t}</a>`,H='https://public.ehanlin.com.tw/pre-exam/',
+ D=[['自然地理',32],['空間資訊',16],['人文地理',14],['世界區域',14],['社會環境議題',12],['臺灣',6],['地圖與技能',4],['地理方法',2]];
+ show('考情站',`<div class="nums"><div><div class="big">13 題</div>115 學測地理圖表題約略數，114 年為 7 題</div><div><div class="big">36 分</div>115 分科選修地理配分估計，前一年 30 分</div><div><div class="big">過半</div>115 分科圖表題，以及跨章節、跨冊題的比例</div></div>
+ <h3>這裡的題目怎麼仿大考</h3><p>燈塔、計時模擬與各關最後的「大考題型」都以情境文加圖表開頭，選項採同類概念、因果句或甲乙丙丁組合，題組先讀圖、再推論。混合題採勾選加限字說明。短題幹的題目則用來打穩觀念。</p><h3>自然與空間資訊幾乎占半張分科考卷</h3><p>113 分科測驗各主題配分，總分 100 分。</p>${D.map(d=>`<div class="hb"><span>${d[0]}</span><div class="bar"><i style="width:${d[1]/32*100}%"></i></div><span>${d[1]} 分</span></div>`).join('')}
+ <h3>四個準備方向</h3><ul><li><b>先練讀圖。</b>等高線、衛星影像、氣候圖、風花圖、三角圖都可能出現，要能從圖推到原因。</li><li><b>GIS 要會操作。</b>環域、疊圖之外，視域、服務區、VGI、PPGIS、空間隱私近年都考過。</li><li><b>時事只是外殼。</b>海峽、碳關稅、堰塞湖背後考的是區位、區域互賴與地形。</li><li><b>手寫題寫因果。</b>判斷結果、圖文證據、地理原因三段寫完整，並注意字數。</li></ul>
+ <h3>近年考過什麼，去哪裡練</h3>${P.filter(p=>UN[p.id]).map(p=>{const r=[...new Set(BANK.filter(b=>b.u==p.id&&b.r).map(b=>b.r))];return `<div class="note"><b>${p.ch}</b><div>${r.join('、')||'核心觀念題'}</div><button data-g="${p.id}" style="margin-top:8px">到${p.n}練習</button></div>`}).join('')}
+ <h3>容易混淆的概念</h3><div>${[['聚集經濟／規模經濟','多家廠商聚在一起受益／單一廠商擴大產量降低成本'],['區位擴散／空間移轉','原地仍在，另增新點／從甲地搬到乙地'],['時空收斂／時空發散','交通進步使時間距離縮短／塞車等使時間距離拉長'],['都市成長／都市擴張','人口規模增加／空間範圍向外擴大'],['減緩／調適','減少溫室氣體排放／降低氣候衝擊'],['涼流／寒流','中緯流向低緯、大洋東側／來自極區附近'],['環域／服務區分析','直線距離／沿實際道路距離'],['商閾／商品圈','維持營業的最低需求／顧客願意前來的最大範圍']].map(x=>`<div class="note"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
+ <h3>資料來源</h3><p>${[L(H+'gsat/115%E7%BF%B0%E6%9E%97%E5%AD%B8%E6%B8%AC%E7%B2%BE%E5%BD%A9%E8%A7%A3%E6%9E%90-%E7%A4%BE%E6%9C%83%E8%80%83%E7%A7%91.pdf','翰林 115 學測社會解析'),L(H+'astn/114%E5%88%86%E7%A7%91%E6%B8%AC%E9%A9%97%E5%9C%B0%E7%90%86%E8%A7%A3%E6%9E%90.pdf','翰林 114 分科地理解析'),L(H+'astn/113%E5%88%86%E7%A7%91%E6%B8%AC%E9%A9%97%E5%9C%B0%E7%90%86%E8%A7%A3%E6%9E%90.pdf','翰林 113 分科地理解析'),L('https://udn.com/news/story/124910/9627002','聯合報：115 分科教師評析'),L('https://udn.com/news/story/124910/9627110','聯合報：115 分科選修配分'),L('https://money.udn.com/money/story/7307/9626947','經濟日報：115 分科題型'),L('https://aretelearn.com/zh-TW/exams/156/description','115 分科地理題目整理'),L('https://blog.ehanlin.com.tw/116-gsat-social-studies-trends','翰林：116 學測社會趨勢')].join('、')}</p><p class="sub">考點標示的是「主題相近」，題目皆為自編，並非原題。世界地圖輪廓取自 Natural Earth。整理於 2026 年 12 月。</p>`);
+ $('#kB').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cur=b.dataset.g;pos=stand(by[cur]);cam=[...pos];go(cur)})};
+$('#bNote').onclick=()=>{const w=BANK.filter(b=>S.q[b.id]===0);const h=P.map(p=>{const l=[...w.filter(b=>b.u==p.id).map(b=>({q:(b.x!=null?`【${EXAM[b.x].t}】`:'')+b.q,a:b.a,why:b.why})),...(S.wrong[p.id]||[])];return l.length?`<h3>${p.n}</h3>${l.map(x=>`<div class="note"><b>${x.q}</b><div class="a">正解：${x.a}</div><div>${x.why}</div></div>`).join('')}`:''}).join('');
+ show('錯題本',(w.length?'<button class="go" id="rw">練習題庫錯題</button><p class="sub" style="margin-top:12px">題庫錯題再次答對後會自動移除；關卡錯題在重玩該關後更新。</p>':'')+(h||'<p>目前沒有錯題。闖關或訓練時答錯的題目會自動收在這裡。</p>'));if($('#rw'))$('#rw').onclick=()=>go('train',{k:'weak',n:'弱點特訓'})};
+$('#bPass').onclick=()=>{const n=sum(),rk=n>=36?'地理島主':n>=24?'資深探險家':n>=10?'探險家':'見習探險員',dn=Object.keys(S.q).length;
+ show('探險護照',`<div id="pass"><h3 id="pN"></h3><div>${rk}・${n}／39 顆星・題庫已練 ${dn}／${BANK.length} 題・${today().replace(/-/g,'/')}</div><div class="st2">${P.map(p=>{const k=S.stars[p.id]||0;return `<div role="img" aria-label="${p.n} ${k} 顆星"><svg class="im ${k?'':'off'}" viewBox="-58 -92 116 100">${p.a.replace('id="beam"','opacity="0"').replace(/class="bob"/g,'')}</svg>${p.n}<br>${[0,1,2].map(i=>star(i<k,'#ffffff40').replace('<svg','<svg width="18"')).join('')}</div>`}).join('')}</div></div>
+ <h3>各單元答對率</h3>${bars()}<div class="ops" style="margin:12px 0"><button class="go" id="cp">複製成績文字</button><button id="sn"></button></div><p class="sub">截圖或複製成績都能交給老師。成績會送到老師的試算表，換裝置填同一組資料就能接續。題目為自編練習題，氣候圖與產業數值為教學用約略值。</p><button id="rs">換人</button>`);
+ $('#pN').textContent=WHO?`${WHO.c} ${WHO.n} 號 ${WHO.m}`:'試玩中';
+ const sd=()=>$('#sn').textContent=S.snd?'音效：開':'音效：關';sd();$('#sn').onclick=()=>{S.snd=S.snd?0:1;save();sd();beep(660,880)};
+ $('#cp').onclick=async()=>{const t=`【高中地理島】${WHO?`${WHO.c} ${WHO.n} 號 ${WHO.m}`:'試玩'} ${today()}\n${rk}，${n}/39 顆星，題庫已練 ${dn}/${BANK.length} 題\n`+P.map(p=>`${p.n} ${S.stars[p.id]||0}星`).join('、')+'\n答對率：'+Object.keys(UN).map(u=>`${UN[u]} ${acc(u)==null?'未練':Math.round(acc(u)*100)+'%'}`).join('、');try{await navigator.clipboard.writeText(t);$('#cp').textContent='已複製'}catch(e){$('#cp').textContent='無法複製，請改用截圖'}};
+ $('#rs').onclick=()=>{shut();askWho()}};
+/* ---------- 島上走動 ---------- */
+const fr=$('#frame'),mp=$('#map'),me=$('#me'),sp=$('#spots'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PX=document.createElement('canvas').getContext('2d'),IS=new Path2D($('#isl').getAttribute('d'));
+const isle=(x,y)=>PX.isPointInPath(IS,x/1.1,(y+4)/1.17),land=(x,y)=>isle(x,y)||((x-62)/40)**2+((y-98)/15)**2<1;
+const stand=p=>[p.x-(p.id=='nav'?66:p.id=='sky'?26:36),p.y+6];
+/* 草木石頭：讓走動時有近景參照，位置固定 */
+{let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647,ok=(x,y)=>isle(x,y)&&isle(x-14,y)&&isle(x+14,y)&&isle(x,y+16)&&P.every(p=>Math.abs(p.x-x)>62||y-p.y>78||p.y-y>72);let n=0,h='';
+ for(let k=0;k<900&&n<46;k++){const x=30+R()*380,y=70+R()*430;if(!ok(x,y))continue;const t=R(),c=1+R()*.35;n++;h+=`<g class="dec" data-y="${y.toFixed(0)}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(.62*c).toFixed(2)})">${t<.3?tree(0,0):t<.45?'<path d="M-2 0Q2-14-3-26H2Q6-12 3 0Z" fill="#9a6a3a"/><path d="M0-26Q-16-34-20-20-10-26 0-26ZM0-26Q16-34 20-20 10-26 0-26ZM0-26Q-6-42-16-38-6-34 0-26ZM0-26Q6-42 16-38 6-34 0-26Z" fill="#2f9a58"/>':t<.62?'<path d="M-9 0Q-10-11 0-12T10 0Z" fill="#9aa3a0"/><path d="M3-11Q10-8 10 0H4Z" fill="#6f7a78"/>':t<.82?'<path d="M-7 0-9-9-3-2 0-12 3-2 9-9 7 0Z" fill="#3f9550"/>':'<g fill="#fff"><circle cx="-5" cy="-4" r="2.500"/><circle cx="4" cy="-7" r="2.500"/><circle cx="6" cy="-1" r="2.500"/></g><g fill="#f0a81c"><circle cx="-5" cy="-4" r="1"/><circle cx="4" cy="-7" r="1"/><circle cx="6" cy="-1" r="1"/></g>'}</g>`}
+ sp.insertAdjacentHTML('beforeend',h)}
+/* 瓶中信：走到就能撿，內容是地理小知識 */
+const BT=[[248,232,'黑潮看起來深藍，是因為浮游生物少、光線透得深，並不是海水髒。'],[150,312,'等高線不會任意交叉或分岔；遇到懸崖時，才可能重疊在一起。'],[388,300,'南半球的冬季是 6 至 8 月，看氣候圖先找最冷月在哪裡。'],[30,470,'死海其實是湖泊，鹽度將近一般海水的十倍。'],[170,430,'北回歸線通過嘉義、花蓮等地，夏至正午太陽會直射。'],[256,150,'赤道上經度相差 1 度，距離約 111 公里；越往兩極越短。'],[414,190,'大洋東側、由中緯流向低緯的是涼流；來自極區附近的才是寒流。'],[290,590,'最短航線在球面上是大圓，畫到麥卡托地圖上會變成弧線。']];
+S.find=S.find||[];
+sp.insertAdjacentHTML('beforeend',BT.map((b,i)=>`<g class="btl" data-b="${i}" data-y="${b[1]}" transform="translate(${b[0]} ${b[1]})"><ellipse rx="8" ry="3" fill="#0002"/><g class="bob"><path d="M-5-3Q-6-13-2-15V-20H2V-15Q6-13 5-3Z" fill="#d9f4ee" stroke="#2b8290" stroke-width="1.200"/><path d="M-2-23H2V-19H-2Z" fill="#a5734a"/><path d="M-3-5V-12L3-13V-6Z" fill="#fff4dc"/></g></g>`).join(''));
+[...sp.children].sort((a,b)=>a.dataset.y-b.dataset.y).forEach(e=>sp.append(e));sp.append(me);
+let pos=S.pos||stand(by.map),cam=[...pos],tgt=null,held=null,over=false,sc=0,raf=0,lt=0,trod=0,fw=1,fh=1,near=null;const keys=new Set;
+const want=()=>{const f=Math.min(fw/470,fh/660);return over?f:Math.max(f*1.2,Math.min(2.3,fw/240,Math.max(1.2,fh/290)))};
+const lim=(v,half,lo,hi)=>hi-lo<half*2?(lo+hi)/2:Math.max(lo+half,Math.min(hi-half,v));
+function view(){const w=440*sc,c=[lim(cam[0],fw/2/sc,-24,464),lim(cam[1],fh/2/sc,-14,636)];mp.style.width=w+'px';mp.style.height=614*sc+'px';mp.style.transform=`translate3d(${(fw/2-c[0]*sc).toFixed(1)}px,${(fh/2-c[1]*sc).toFixed(1)}px,0)`;$('#sky').style.opacity=over?0:1;mp.style.setProperty('--ls',Math.min(1,1.05/sc*Math.max(1,fw/900)).toFixed(3));
+ $('#sky').style.transform=`translate3d(${(-c[0]*sc*1.45).toFixed(1)}px,${(-c[1]*sc*1.45).toFixed(1)}px,0)`;view.c=c}
+const toW=(x,y)=>{const b=fr.getBoundingClientRect();return [(x-b.left-fw/2)/sc+view.c[0],(y-b.top-fh/2)/sc+view.c[1]]};
+function puff(sea){const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',pos[0]+(Math.random()*6-3));e.setAttribute('cy',pos[1]+1);e.setAttribute('rx',sea?9:3.500);e.setAttribute('ry',sea?3:1.500);e.setAttribute('class',sea?'wake':'foot');$('#fx').append(e);setTimeout(()=>e.remove(),1500)}
+function sprite(mv,dx){const sea=!land(...pos);if(me.classList.contains('sea')!=sea){me.classList.toggle('sea',sea);puff(true)}me.classList.toggle('walk',mv);if(Math.abs(dx)>.05)$('#face').setAttribute('transform',dx<0?'scale(-1 1)':'');
+ me.setAttribute('transform',`translate(${pos[0].toFixed(1)} ${pos[1].toFixed(1)})`);
+ let n=null;for(const e of sp.children)if(e!=me&&+e.dataset.y>pos[1]){n=e;break}if(me.nextElementSibling!=n)sp.insertBefore(me,n);
+ $('#mm').setAttribute('transform',`translate(${pos})`)}
+const say=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,6500)};
+function touch(){const p=P.find(p=>Math.hypot(p.x-pos[0],(p.y-pos[1])*1.2)<54);
+ if(p!=near){near=p;if(p&&(!dest||dest==p.id)){cur=p.id;draw();if(!dest){hop(p.id);beep(520,700)}}}
+ for(const e of sp.querySelectorAll('.btl')){const b=BT[e.dataset.b];if(e.style.display!='none'&&Math.hypot(b[0]-pos[0],b[1]-pos[1])<17){e.style.display='none';S.find.push(+e.dataset.b);save();beep(784,988,1175);say(`撿到瓶中信 ${S.find.length}／${BT.length}：${b[2]}`)}}}
+const hop=id=>{const a=sp.querySelector(`[data-id=${id}] .art`);a.classList.remove('hop');void a.getBoundingClientRect();a.classList.add('hop')};
+function step(t){const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;let mv=false,dx=0;
+ if(held&&held.on)tgt=toW(held.x,held.y);
+ if(tgt)tgt=[Math.max(-8,Math.min(448,tgt[0])),Math.max(20,Math.min(622,tgt[1]))];
+ let vx=0,vy=0;if(keys.size){vx=(keys.has('r')?1:0)-(keys.has('l')?1:0);vy=(keys.has('d')?1:0)-(keys.has('u')?1:0);tgt=null;dest=null}
+ else if(tgt){vx=tgt[0]-pos[0];vy=tgt[1]-pos[1]}
+ const d=Math.hypot(vx,vy),v=(over?170:me.classList.contains('sea')?105:120)*dt;
+ if(d>(keys.size?0:held&&held.on?6:1)){const k=keys.size?v/d:Math.min(1,v/d);dx=vx*k;pos=[Math.max(-8,Math.min(448,pos[0]+dx)),Math.max(20,Math.min(622,pos[1]+vy*k))];mv=true;trod+=Math.hypot(dx,vy*k);if(trod>13){trod=0;puff(me.classList.contains('sea'))}touch()}
+ else if(tgt&&!held){tgt=null;if(dest){const id=dest;dest=null;hop(id);beep(520,700);draw()}S.pos=pos.map(Math.round);save()}
+ sprite(mv,dx);
+ const w=want(),e=calm?1:1-Math.pow(.002,dt);sc+=(w-sc)*(calm?1:1-Math.pow(.0005,dt));if(Math.abs(w-sc)<.002)sc=w;cam=cam.map((c,i)=>c+(pos[i]-c)*e);view();
+ const idle=!mv&&!tgt&&!held&&!keys.size&&sc==w&&Math.hypot(cam[0]-pos[0],cam[1]-pos[1])<.3;raf=idle||!$('#play').hidden||!$('#book').hidden?0:requestAnimationFrame(step)}
+const wake=()=>{if(!raf){lt=performance.now();raf=requestAnimationFrame(step)}};
+const goTo=id=>{cur=id;dest=id;tgt=stand(by[id]);$('#hint').hidden=true;draw();wake()};
+fr.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button)return;const g=e.target.closest('.spot');held={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,id:g&&g.dataset.id,on:!g};if(!g)dest=null;try{fr.setPointerCapture(e.pointerId)}catch(_){}$('#hint').hidden=true;wake()});
+fr.addEventListener('pointermove',e=>{if(!held)return;held.x=e.clientX;held.y=e.clientY;if(!held.on&&Math.hypot(e.clientX-held.x0,e.clientY-held.y0)>14){held.on=true;dest=null;held.id=null}});
+const rel=e=>{if(!held)return;const h=held;held=null;if(h.id)goTo(h.id);else if(Math.hypot(h.x-h.x0,h.y-h.y0)>14)tgt=null,S.pos=pos.map(Math.round),save();wake()};fr.addEventListener('pointerup',rel);fr.addEventListener('pointercancel',()=>{held=null;tgt=null});
+sp.addEventListener('keydown',e=>{const g=e.target.closest('.spot');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();goTo(g.dataset.id)}});
+const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'},home=()=>$('#play').hidden&&$('#book').hidden;
+addEventListener('keydown',e=>{const k=KM[e.key.length==1?e.key.toLowerCase():e.key];if(!k||!home()||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();$('#hint').hidden=true;keys.add(k);wake()});
+addEventListener('keyup',e=>{const k=KM[e.key.length==1?e.key.toLowerCase():e.key];if(k)keys.delete(k)});addEventListener('blur',()=>{keys.clear();held=null});
+$('#mini').onclick=()=>{over=!over;$('#mini').setAttribute('aria-pressed',over);$('#mt').textContent=over?'跟隨':'全島';wake()};
+new ResizeObserver(()=>{fw=fr.clientWidth;fh=fr.clientHeight;if(!sc)sc=want();view();wake()}).observe(fr);
+/* ---------- 與試算表連線 ---------- */
+const GAS=window.google&&google.script&&google.script.run;
+const call=(f,d)=>new Promise((ok,no)=>GAS?google.script.run.withSuccessHandler(r=>{try{ok(JSON.parse(r))}catch(e){no(e)}}).withFailureHandler(no)[f](JSON.stringify(d)):no(new Error('offline')));
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const net=(t,ms=2600)=>{const e=$('#net');e.textContent=t;e.hidden=false;clearTimeout(net.t);if(ms)net.t=setTimeout(()=>e.hidden=true,ms)};
+/* 待送佇列：網路中斷時留在瀏覽器，之後自動重送 */
+let Q=ls('geo-island-queue')||[],busy=false,wait=0;
+const pack=()=>{let t=JSON.stringify(S);if(t.length>44000){const c=JSON.parse(t);for(const k in c.wrong)c.wrong[k].forEach(w=>delete w.why);t=JSON.stringify(c);if(t.length>44000){c.wrong={};t=JSON.stringify(c)}}return t};
+const brief=()=>{const a=Object.keys(UN).filter(u=>S.u[u]&&S.u[u][1]>=3).sort((x,y)=>acc(x)-acc(y));return {star:sum(),done:Object.values(S.stars).filter(Boolean).length,bank:Object.keys(S.q).length,weak:a.length?UN[a[0]]:''}};
+async function flush(){if(busy||!Q.length)return;busy=true;const j=Q[0];
+ try{await call('apiSubmit',j);Q=Q.filter(x=>x.sid!=j.sid);ls('geo-island-queue',Q);wait=0;busy=false;if(Q.length)flush();else net('成績已送出')}
+ catch(e){busy=false;wait=Math.min(60,(wait||3)*2);net(window.SCORE_READY?'成績還沒送出，會自動重試':'老師尚未設定成績連線，成績先存在這台裝置',4000);setTimeout(flush,wait*1000)}}
+const plain=v=>{v=String(v==null?'':v);if(!/<\w/.test(v))return v;const d=document.createElement('div');d.innerHTML=v;return d.textContent.trim()||'（圖形選項）'};
+function report(name,got,of,star,wrong,write){if(!WHO)return;
+ Q.push({who:WHO,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now(),rec:{name,got,of,star,miss:wrong.length,sec:Math.round((Date.now()-(G?G.t0:Date.now()))/1000)},wrong:wrong.map(w=>({u:UN[w.u]||UN[G&&G.id]||name,q:(w.x!=null&&EXAM[w.x]?`【${EXAM[w.x].t}】`:'')+plain(w.q),a:plain(w.a),mine:plain(w.mine)})),write:write||[],sum:brief(),state:pack()});
+ ls('geo-island-queue',Q);flush()}
+addEventListener('online',flush);
+/* 換學生：載入該生自己的進度，本機與雲端取較新的一份 */
+function use(st){S=Object.assign(fresh(),st||{});near=null;dest=null;tgt=null;pos=S.pos||stand(by.map);cam=[...pos];document.querySelectorAll('.btl').forEach(e=>e.style.display=S.find.includes(+e.dataset.b)?'none':'');draw();wake()}
+function askWho(){const w=ls('geo-who');$('#wE').textContent='';$('#wC').value=w?w.c:'';$('#wN').value=w?w.n:'';$('#wM').value=w?w.m:'';$('#who').hidden=false;$('#home').inert=true;$(w?'#wG':'#wC').focus({preventScroll:true})}
+const enter=()=>{$('#who').hidden=true;$('#home').inert=false};
+$('#wF').onsubmit=async e=>{e.preventDefault();const cl=v=>v.normalize('NFKC').replace(/\s+/g,'').trim(),w={c:cl($('#wC').value),n:cl($('#wN').value).replace(/^0+(?=\d)/,''),m:cl($('#wM').value)};
+ if(!w.c||!w.n||!w.m){$('#wE').textContent='班級、座號、姓名都要填寫。';return}
+ if(!/^\d{1,3}$/.test(w.n)){$('#wE').textContent='座號請填數字。';return}
+ $('#wG').disabled=true;$('#wG').textContent='讀取進度中';WHO=w;KEY='geo-island-'+[w.c,w.n,w.m].join('_');const lo=ls(KEY);let st=lo,er=0;
+ try{const x=await call('apiLoad',w);if(x.state){const c=JSON.parse(x.state);if(!lo||(c.t||0)>(lo.t||0))st=c}}catch(x){er=1}
+ ls('geo-who',w);use(st);if(st)ls(KEY,S);$('#wG').disabled=false;$('#wG').textContent='出發';enter();net(!window.SCORE_READY?'老師尚未設定成績連線，進度只存在這台裝置':er?'暫時連不到試算表，先用這台裝置的進度':st?`${w.m}，歡迎回來`:`${w.m}，出發吧`);flush()};
+$('#wS').onclick=()=>{WHO=null;KEY='geo-island-guest';use(ls(KEY));enter()};
+draw();askWho();
+}</script>
+</body></html>

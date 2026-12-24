@@ -1,0 +1,20 @@
+/* ===== 網站設定（老師只需要改這個檔案） ===== */
+
+/* 成績接收網址：把 Apps Script 部署後得到、結尾是 /exec 的網址貼在兩個引號中間 */
+const SCORE_URL = '';
+
+/* 入口首頁的標題與說明 */
+const SITE_TITLE = '高中地理群島';
+const SITE_INTRO = '選一座島出發，填班級、座號、姓名就能玩。三座島共用同一組資料，填一次就好。';
+
+/* 入口首頁下方的連結。要新增一個，就複製一整行再改文字和網址 */
+const LINKS = [
+  { group: '講義與大考練習', name: '高中地理學習網', note: '必修地理三冊講義，111–115 學測與分科地理題依章節練習', url: 'https://script.google.com/macros/s/AKfycbxt6UMvx_4ue51Tb_8LWnSswvsnDI4SAsTLQpdiZh2HNmJ8LWuALTUto49Gdo5YJRKUFg/exec' },
+  { group: '講義與大考練習', name: '學測社會練習站', note: '學測社會科線上練習', url: 'https://script.google.com/macros/s/AKfycbytk0ZrH4sF0IGfm54dUY1RiC8loOVSROfJI6TJsGmEJ93N9FHW0Fb2hkr40lyovFdT/exec' },
+  { group: '講義與大考練習', name: '地形系統練習站', note: '地形單元練習，作答後立即看解析', url: 'https://claude.ai/artifact/RhUjwtFph221Q2HuPAQJJb' },
+  { group: '講義與大考練習', name: '國中會考練習站', note: '111–115 年會考五科試題', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbzoAtfhmRJzytTIJmNIsN57gdGFx0NO6sEFZG39NPsJidFytAX4qUv6O4HGcmHLW5_8Nw/exec' },
+  { group: '地理 RPG', name: '竹塹探險記', note: '走遍新竹縣市，共 16 關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=rpg' },
+  { group: '地理 RPG', name: '台中大冒險', note: '台中市 29 區，一區一關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taichung' },
+  { group: '地理 RPG', name: '台灣大冒險', note: '22 個縣市，澎湖、金門、馬祖走海路', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taiwan' },
+  { group: '地理 RPG', name: '竹塹開墾記', note: '新竹歷史角色扮演，請用學校帳號登入', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbyWlEVXL2xStxTQugt81ogh9SM-Xj4ozkRU_l-z8Ntz8xN_87zxvaYLqopvMPGVskx5Rw/exec' }
+];
