@@ -19,5 +19,6 @@ const LINKS = [
   { group: '地理 RPG', name: '竹塹開墾記', note: '新竹歷史角色扮演，請用學校帳號登入', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbyWlEVXL2xStxTQugt81ogh9SM-Xj4ozkRU_l-z8Ntz8xN_87zxvaYLqopvMPGVskx5Rw/exec' },
   { group: '新竹學研究', name: '新竹飲食的四道屏蔽', note: '碩士論文互動導讀：移開四道屏蔽，看城市標籤如何形成', url: 'https://claude.ai/artifact/HPwLcaKragAq89YTLQicNU' },
   { group: '新竹學研究', name: '竹塹時光軸', note: '拉動年代看新竹三百年：古地圖、城牆與開發動畫', url: 'https://claude.ai/artifact/PsFwqbSSGywEYMva72YfQX' },
-  { group: '新竹學研究', name: '新竹怎麼長大', note: '2 分 27 秒動畫：從竹塹社、客庄、眷村看到科學園區', url: 'https://claude.ai/artifact/Czq38Rk3skooB8GL8H64uV' }
+  { group: '新竹學研究', name: '新竹怎麼長大', note: '2 分 27 秒動畫：從竹塹社、客庄、眷村看到科學園區', url: 'https://claude.ai/artifact/Czq38Rk3skooB8GL8H64uV' },
+  { group: '新竹學研究', name: '巷子裡的新竹', note: '17 集直式短片，每集約 40 秒：從竹塹社一路看到水潤餅', url: 'https://claude.ai/artifact/Czq38Rk3skooB8GL8H64uV' }
 ];
