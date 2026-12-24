@@ -7,8 +7,15 @@ const SCORE_URL = 'https://script.google.com/macros/s/AKfycbyU_NCFVaqp5cAjvxMXCF
 const SITE_TITLE = '高中地理群島';
 const SITE_INTRO = '選一座島出發，填班級、座號、姓名就能玩。每座島共用同一組資料，填一次就好。';
 
+/* 探究與寫作網址：「探究與寫作」Apps Script 的網址（結尾是 /exec）。留空時，首頁不會顯示這兩個連結 */
+const WRITE_URL = 'https://script.google.com/macros/s/AKfycbxp66cygeZaQZ1BjBjiHr1Km6PUuGW11CAm9-x0x90TDch_VQFbV146fnTfGZKAX2A4/exec';
+
 /* 入口首頁下方的連結。要新增一個，就複製一整行再改文字和網址 */
 const LINKS = [
+  ...(WRITE_URL ? [
+  { group: '探究與寫作', name: '地理探究起步站', note: '不知道怎麼開始？從找方向、定題目到收集和分析資料，一步一步完成探究', url: WRITE_URL + '?app=inquiry' },
+  { group: '探究與寫作', name: '小論文起稿室', note: '依比賽架構自己寫，自動排引註格式、檢查扣分項目、下載 Word 檔', url: WRITE_URL + '?app=essay' }
+  ] : []),
   { group: '講義與大考練習', name: '高中地理學習網', note: '必修地理三冊講義，111–115 學測與分科地理題依章節練習', url: 'https://script.google.com/macros/s/AKfycbxt6UMvx_4ue51Tb_8LWnSswvsnDI4SAsTLQpdiZh2HNmJ8LWuALTUto49Gdo5YJRKUFg/exec' },
   { group: '講義與大考練習', name: '學測社會練習站', note: '學測社會科線上練習', url: 'https://script.google.com/macros/s/AKfycbytk0ZrH4sF0IGfm54dUY1RiC8loOVSROfJI6TJsGmEJ93N9FHW0Fb2hkr40lyovFdT/exec' },
   { group: '講義與大考練習', name: '地形系統練習站', note: '地形單元練習，作答後立即看解析', url: 'https://claude.ai/artifact/RhUjwtFph221Q2HuPAQJJb' },
