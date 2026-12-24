@@ -1,7 +1,7 @@
 /* ===== 網站設定（老師只需要改這個檔案） ===== */
 
 /* 成績接收網址：把 Apps Script 部署後得到、結尾是 /exec 的網址貼在兩個引號中間 */
-const SCORE_URL = '';
+const SCORE_URL = 'https://script.google.com/macros/s/AKfycbyU_NCFVaqp5cAjvxMXCF9neeb-v9LVKJfNLAyaX4_s3ZQ4FG3Vmv2zfDjfZ5ekvWb2NA/exec';
 
 /* 入口首頁的標題與說明 */
 const SITE_TITLE = '高中地理群島';
