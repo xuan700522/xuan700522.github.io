@@ -16,5 +16,6 @@ const LINKS = [
   { group: '地理 RPG', name: '竹塹探險記', note: '走遍新竹縣市，共 16 關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=rpg' },
   { group: '地理 RPG', name: '台中大冒險', note: '台中市 29 區，一區一關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taichung' },
   { group: '地理 RPG', name: '台灣大冒險', note: '22 個縣市，澎湖、金門、馬祖走海路', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taiwan' },
-  { group: '地理 RPG', name: '竹塹開墾記', note: '新竹歷史角色扮演，請用學校帳號登入', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbyWlEVXL2xStxTQugt81ogh9SM-Xj4ozkRU_l-z8Ntz8xN_87zxvaYLqopvMPGVskx5Rw/exec' }
+  { group: '地理 RPG', name: '竹塹開墾記', note: '新竹歷史角色扮演，請用學校帳號登入', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbyWlEVXL2xStxTQugt81ogh9SM-Xj4ozkRU_l-z8Ntz8xN_87zxvaYLqopvMPGVskx5Rw/exec' },
+  { group: '新竹學研究', name: '新竹飲食的四道屏蔽', note: '碩士論文互動導讀：移開四道屏蔽，看城市標籤如何形成', url: 'https://claude.ai/artifact/HPwLcaKragAq89YTLQicNU' }
 ];
