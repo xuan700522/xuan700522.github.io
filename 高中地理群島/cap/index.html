@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國中會考島</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#2a9db0,#0d4152);--sea2:light-dark(#46b4c0,#14566a);--foam:light-dark(#b5e8e4,#2f8796);--deep:#0b4356;--panel:light-dark(#fffdf6,#12303a);--ink:light-dark(#17323b,#eef7f3);--soft:light-dark(#4b636a,#a9c6c6);--line:light-dark(#d8dfd6,#2b4e59);--tint:light-dark(#e8f3ee,#1b414c);--coral:light-dark(#b93825,#ff9279);--btn:#c03a26;--ok:light-dark(#19703f,#83dfaa);--okbg:light-dark(#dcf3e3,#164431);--nobg:light-dark(#fde4dc,#50291f);--gold:#f3b42b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+h1,h2,h3,button,.t{font-family:Huninn,"Noto Sans TC","PingFang TC",sans-serif;font-weight:400}
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-size:16px;min-height:44px;border:0;border-radius:14px;padding:8px 15px;cursor:pointer;color:var(--ink);background:var(--tint)}
+button.go{background:var(--btn);color:#fff}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 440px}
+#sea{position:relative;overflow:hidden;background:var(--sea)}
+#map{width:100%;height:100%;display:block;touch-action:manipulation}
+#bar{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#bar>*{pointer-events:auto}#bar h1{color:#fff;font-size:30px;line-height:1.15;margin-right:auto;pointer-events:none}
+#bar a{color:#fff;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--deep)}
+#bar button{background:var(--deep);color:#fff}
+#side{background:var(--panel);overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 40px}
+@media(max-width:899px){#app{grid-template:minmax(0,44%) minmax(0,1fr)/minmax(0,1fr)}#side{border-radius:22px 22px 0 0;margin-top:-18px;z-index:1;padding:18px 18px 40px}#bar h1{font-size:23px}#bar{left:8px;right:8px;top:8px;gap:6px}#bar button{padding:8px 11px}}
+.isle,.zone{cursor:pointer}.isle:focus-visible,.zone:focus-visible{outline:none}
+.isle:focus-visible .nm rect,.zone:focus-visible .bd{stroke:#ffd45c;stroke-width:6}
+.lb{font-family:Huninn,"Noto Sans TC",sans-serif;text-anchor:middle}
+.zs{transition:opacity .35s}.zone path{transition:filter .2s}.zone:hover path{filter:brightness(1.07)}
+#ship{transition:none}#ship .boat{display:none}#ship.sea .boat{display:block}#ship.sea .lg{display:none}
+.walk .lg.a{animation:st .4s infinite alternate}.walk .lg.b{animation:st .4s infinite alternate-reverse}@keyframes st{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}.lg{transform-origin:0 -10px}
+#side h2{font-size:29px;line-height:1.2}.u{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.grow>*{flex:1 1 auto}
+.list{display:grid;gap:8px;margin-top:14px;padding:0;list-style:none}
+.list button{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:9px 14px;font-size:18px;line-height:1.3}
+.list small{display:block;font:14px/1.45 "Noto Sans TC",sans-serif;color:var(--soft)}
+.list .sy{min-width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;padding:0 4px}
+.st{color:light-dark(#a86b00,#ffcf5c);letter-spacing:1px;font-size:16px;white-space:nowrap}
+.pts{padding:0;margin:14px 0 0;list-style:none;counter-reset:p}.pts li{counter-increment:p;padding:11px 0 11px 36px;border-top:1px solid var(--line);position:relative}
+.pts li::before{content:counter(p);position:absolute;left:0;top:13px;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font:15px/24px Huninn,sans-serif;text-align:center}
+.bk{font-weight:700;color:var(--coral);border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mask .bk:not(.on){color:transparent;background:light-dark(#f7d98c,#7c6120);cursor:pointer}
+.tip,.err{border-radius:16px;padding:12px 16px;margin-top:12px}.tip{background:var(--okbg)}.err{background:var(--nobg)}.tip b,.err b{font:18px/1.4 Huninn,sans-serif;display:block}
+.yr{margin-top:16px}.yr h3{font-size:18px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-width:46px;padding:4px 9px;border-radius:12px}.chips .ok{background:var(--ok);color:light-dark(#fff,#0b2418)}.chips .no{background:var(--btn);color:#fff}.chips .pk{background:var(--deep);color:#fff}.chips .cu{outline:3px solid var(--gold)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.hb{display:grid;grid-template-columns:6.5em 1fr 3.2em;gap:10px;align-items:center;padding:4px 0;font-size:15px}
+#play,#show{position:fixed;inset:0;z-index:10;background:var(--panel);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.hd{background:var(--deep);color:#fff;display:flex;gap:10px;align-items:center;padding:8px 14px}.hd h2{font-size:20px;line-height:1.25;flex:1}.hd button{background:#fffdf6;color:#17323b;flex:none}.hd b{font:18px Huninn,sans-serif;white-space:nowrap}
+#pb{overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,calc(50% - 460px)) 30px}
+#pf{border-top:1px solid var(--line);padding:10px max(12px,calc(50% - 460px)) max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pf:empty{display:none}@media(max-width:599px){#pf{gap:6px}#pf .q{font-size:16px!important}#pf .op{min-width:46px!important;padding:8px 6px}#pf button{padding-inline:12px}}#pf .q{font:18px Huninn,sans-serif;margin-right:4px}#pf .op{min-width:54px;font-size:20px}#pf .sp{margin-left:auto}
+.op.ok,.ops .ok{background:var(--ok)!important;color:light-dark(#fff,#0b2418)!important}.op.no,.ops .no{background:var(--btn)!important;color:#fff!important}.op.pk{background:var(--deep);color:#fff}
+.pic{background:#fff;border-radius:14px;padding:10px;overflow-x:auto;color:#17323b}.pic img{display:block;width:100%;height:auto}.pic.z img{width:185%;max-width:none}.pic p{padding:20px}
+.fb{border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--okbg);white-space:pre-line}.fb.no{background:var(--nobg)}.fb .t{font-size:21px;display:block}
+.qq{font-size:23px;line-height:1.5;font-weight:700;margin:14px 0}.ops{display:grid;gap:10px}.ops button{text-align:left;font:18px/1.45 "Noto Sans TC",sans-serif;padding:12px 16px}
+.end{text-align:center;padding:20px 0 6px}.end h2{font-size:34px}.end .st{font-size:42px;letter-spacing:6px}.note{border-top:1px solid var(--line);padding:12px 0}
+#show{background:light-dark(#fffdf6,#0f2a33)}#sb{display:grid;align-content:center;padding:3vh 6vw;overflow-y:auto}#sb p{font-size:clamp(26px,4.3vw,62px);line-height:1.5}#sb .k{font:clamp(20px,2.4vw,34px)/1.4 Huninn,sans-serif;color:var(--coral);margin-bottom:.6em}
+#sb .ops{margin-top:1em}#sb .ops button{font-size:clamp(20px,3vw,42px)}
+#sf{display:flex;gap:10px;padding:10px 14px;justify-content:center;border-top:1px solid var(--line)}
+#who{position:fixed;inset:0;z-index:20;background:#0b3547cc;display:grid;place-items:center;overflow:auto;padding:16px}
+#who form{background:var(--panel);border-radius:24px;padding:24px;width:min(430px,100%);display:grid;gap:12px}#who h2{font-size:30px;line-height:1.2}#who label{display:grid;gap:3px;font-size:15px}#who .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:46px;padding:6px 12px;width:100%}#wE{color:var(--coral);font-size:15px}#wE:empty{display:none}
+#net{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:#17323b;color:#fff;border-radius:14px;padding:8px 16px;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.GAME="cap"</script><script src="../config.js"></script><script src="../remote.js"></script>
+</head><body>
+<div id="app"><main id="sea"><svg id="map" preserveAspectRatio="xMidYMid meet" role="group" aria-label="國中會考島海圖"></svg>
+<div id="bar"><a href="../" aria-label="回入口首頁" title="回入口首頁"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3Z"/></svg></a><h1 id="ti">國中會考島</h1><button id="bH" hidden>回海圖</button><button id="bW">錯題本</button><button id="bP">護照</button></div></main>
+<section id="side" aria-live="polite"></section></div>
+<div id="play" role="dialog" aria-modal="true" aria-labelledby="pT" hidden><div class="hd"><button id="pX">離開</button><h2 id="pT"></h2><b id="pS"></b></div><div id="pb"></div><div id="pf"></div></div>
+<div id="show" role="dialog" aria-modal="true" aria-labelledby="sT" hidden><div class="hd"><button id="sX">結束</button><h2 id="sT"></h2><b id="sN"></b></div><div id="sb"></div><div id="sf"><button id="sP">上一張</button><button class="go" id="sF">揭示／下一張</button></div></div>
+<div id="who" role="dialog" aria-modal="true" aria-labelledby="wT"><form id="wF"><h2 id="wT">國中會考島</h2><p class="u">填好資料再出發，成績會交給老師，進度也會保留。</p><div class="two"><label>班級<input id="wC" maxlength="12" autocomplete="off"></label><label>座號<input id="wN" maxlength="4" inputmode="numeric" autocomplete="off"></label></div><label>姓名<input id="wM" maxlength="20" autocomplete="off"></label><p id="wE" role="alert"></p><button class="go" id="wG">出發</button><button type="button" id="wS">先參觀，不記錄成績</button></form></div>
+<p id="net" role="status" hidden></p>
+<script src="data.js"></script><script src="concepts.js"></script><script src="app.js"></script>
+</body></html>
