@@ -19,7 +19,7 @@ const LINKS = [
   { group: '講義與大考練習', name: '高中地理學習網', note: '必修地理三冊講義，111–115 學測與分科地理題依章節練習', url: 'https://script.google.com/macros/s/AKfycbxt6UMvx_4ue51Tb_8LWnSswvsnDI4SAsTLQpdiZh2HNmJ8LWuALTUto49Gdo5YJRKUFg/exec' },
   { group: '講義與大考練習', name: '學測社會練習站', note: '學測社會科線上練習', url: 'https://script.google.com/macros/s/AKfycbytk0ZrH4sF0IGfm54dUY1RiC8loOVSROfJI6TJsGmEJ93N9FHW0Fb2hkr40lyovFdT/exec' },
   { group: '講義與大考練習', name: '地形系統練習站', note: '地形單元練習，作答後立即看解析', url: 'https://claude.ai/artifact/RhUjwtFph221Q2HuPAQJJb' },
-  { group: '講義與大考練習', name: '國中會考練習站', note: '111–115 年會考五科試題', url: 'https://script.google.com/a/macros/sggs.hc.edu.tw/s/AKfycbzoAtfhmRJzytTIJmNIsN57gdGFx0NO6sEFZG39NPsJidFytAX4qUv6O4HGcmHLW5_8Nw/exec' },
+  { group: '講義與大考練習', name: '國中會考練習站', note: '111–115 年會考五科試題，不用登入就能練習', url: 'https://script.google.com/macros/s/AKfycbzoAtfhmRJzytTIJmNIsN57gdGFx0NO6sEFZG39NPsJidFytAX4qUv6O4HGcmHLW5_8Nw/exec' },
   { group: '地理 RPG', name: '竹塹探險記', note: '走遍新竹縣市，共 16 關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=rpg' },
   { group: '地理 RPG', name: '台中大冒險', note: '台中市 29 區，一區一關', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taichung' },
   { group: '地理 RPG', name: '台灣大冒險', note: '22 個縣市，澎湖、金門、馬祖走海路', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taiwan' },
