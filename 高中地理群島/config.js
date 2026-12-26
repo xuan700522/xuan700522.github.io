@@ -25,6 +25,7 @@ const LINKS = [
   { group: '地理 RPG', name: '台灣大冒險', note: '22 個縣市，澎湖、金門、馬祖走海路', url: 'https://script.google.com/macros/s/AKfycbxlMZAmgkhOwWNLv8VRU_pYE9-iuCEuG_Mo5PNCeSHiz1tYAeHdvAMLdgI8_C5NOOMR/exec?game=taiwan' },
   { group: '地理 RPG', name: '竹塹開墾記', note: '新竹歷史角色扮演，不用登入就能玩', url: 'https://script.google.com/macros/s/AKfycbyWlEVXL2xStxTQugt81ogh9SM-Xj4ozkRU_l-z8Ntz8xN_87zxvaYLqopvMPGVskx5Rw/exec' },
   { group: '地理 RPG', name: '竹塹群俠傳', note: '新竹武俠開放世界，用舊地名走遍 19 處，不用登入就能玩', url: 'https://script.google.com/macros/s/AKfycbwAKTlAV6VF7q95c3fKY9HT1MxJgJ_Yti9oVokELov4_eTxjxBJuk0BvuVFdVSp56TK/exec' },
+  { group: '地理 RPG', name: '風城走闖', note: '新竹舊城 3D 開放世界，附 11 張地方史卡片，不用登入就能玩', url: 'https://script.google.com/macros/s/AKfycbwq_iz4AayNEk6-3LpV2_BojJt5qPIx128O5pNWEc14Dg1A_8SuU4y15IiQy_mVCeyO/exec' },
   { group: '新竹學研究', name: '新竹學網站', note: '看短片、拉時光軸、讀碩論，前兩頁可以寫下想法交給老師', url: 'https://script.google.com/macros/s/AKfycbyPOGZwMgcmYk4x8uXQtZknRpufIpvJREpCscujzjxqgUy9-Nb8LD0f4dPLkmAeDCWB/exec' },
   { group: '新竹學研究', name: '新竹飲食的四道屏蔽', note: '碩士論文互動導讀：移開四道屏蔽，看城市標籤如何形成', url: 'https://claude.ai/artifact/HPwLcaKragAq89YTLQicNU' },
   { group: '新竹學研究', name: '竹塹時光軸', note: '拉動年代看新竹三百年，內含動畫〈新竹怎麼長大〉和 17 集短片〈巷子裡的新竹〉', url: 'https://claude.ai/artifact/PsFwqbSSGywEYMva72YfQX' },
