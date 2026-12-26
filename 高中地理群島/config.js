@@ -30,5 +30,5 @@ const LINKS = [
   { group: '新竹學研究', name: '新竹飲食的四道屏蔽', note: '碩士論文互動導讀：移開四道屏蔽，看城市標籤如何形成', url: 'https://claude.ai/artifact/HPwLcaKragAq89YTLQicNU' },
   { group: '新竹學研究', name: '竹塹時光軸', note: '拉動年代看新竹三百年，內含動畫〈新竹怎麼長大〉和 17 集短片〈巷子裡的新竹〉', url: 'https://claude.ai/artifact/PsFwqbSSGywEYMva72YfQX' },
   { group: '新竹學研究', name: '新竹十六區之歌', note: '新竹縣市 16 個鄉鎮市區，一區一首原創歌曲和動畫 MV', url: 'mv/' },
-  { group: '閱讀', name: '我的閱讀心得', note: '老師讀完的書，一本一篇心得和照片', url: 'https://claude.ai/artifact/5WNSnz4a7Muga48oDXNcJP' }
+  { group: '閱讀', name: '我的閱讀心得', note: '老師讀完的書，一本一篇心得和照片', url: 'https://script.google.com/macros/s/AKfycbwALc_0-qYFX4QSTE6V-Il2Q1G0lLxJgjJgzln2xcMq0rMx5ENnTGxrFZTgMNmo9dHZ/exec' }
 ];
